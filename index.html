@@ -256,75 +256,336 @@
       </section>
 
       <section id="tab-settings" class="tab-page" hidden>
-        <div class="panel">
-          <h2 class="section-title">Appearance</h2>
-          <div class="setting-row">
-            <label
-              >Theme
-              <select id="themeSelect">
-                <option value="auto">Match my device</option>
-                <option value="dark">Dark</option>
-                <option value="light">Light</option>
-              </select></label
-            >
-            <label
-              >Font
-              <select id="fontSelect">
-                <option value="serif">Classic serif</option>
-                <option value="book">Book style</option>
-                <option value="sans">Clean sans serif</option>
-                <option value="mono">Typewriter</option>
-              </select></label
-            >
-            <label
-              >Accent color
-              <input type="color" id="accentInput" value="#b79cff"
-            /></label>
-            <button id="resetThemeBtn">Reset</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2 class="section-title">Copy format</h2>
-          <label
-            >Format used by every Copy button
-            <select id="formatSelect">
-              <option value="plain">Plain text</option>
-              <option value="wattpad">Wattpad (bold/italic)</option>
-            </select></label
-          >
-        </div>
-
-        <div class="panel">
-          <h2 class="section-title">Writer name</h2>
-          <label
-            >Shown on your creations
-            <input
-              type="text"
-              id="writerInput"
-              maxlength="30"
-              placeholder="Your pen name"
-          /></label>
-        </div>
-
-        <div class="panel">
-          <h2 class="section-title">Backup</h2>
+        <!--Menu-->
+        <div id="settingsMenu" class="settings-card">
+          <h2 class="section-title">Settings</h2>
           <p class="empty" style="text-align: left">
-            Your favorites, profiles, creations, and settings are saved only in
-            this browser. Download a backup file to keep them safe or move them
-            to another device.
+            Manage your account and application preferences.
           </p>
-          <div class="setting-row">
-            <button id="exportBtn">Download backup</button>
-            <button id="importBtn">Restore from backup</button>
-            <input
-              type="file"
-              id="importFile"
-              accept=".json,application/json"
-              hidden
-            />
+
+          <button class="menu-row profile-row" data-sub="profile">
+            <span class="avatar" id="menuAvatar">👤</span>
+            <span class="menu-text">
+              <strong id="menuName">Arcane Explorer</strong>
+              <small id="menuHandle">@arcane_explorer</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" data-sub="profile">
+            <span class="icon">👤</span>
+            <span class="menu-text"
+              ><strong>Profile</strong
+              ><small id="Personal information and customization"></small
+            ></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" data-sub="preferences">
+            <span class="icon">🎛️</span>
+            <span class="menu-text">
+              <strong>Preferences</strong>
+              <small>Appearance and randomizer behavior</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" data-sub="notifications">
+            <span class="icon">🔔</span>
+            <span class="menu-text">
+              <strong>Notifications</strong>
+              <small>Control alerts and announcements</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" data-sub="privacy">
+            <span class="icon">🛡️</span>
+            <span class="menu-text">
+              <strong>Privacy &amp; Security</strong>
+              <small>Manage privacy and account security</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" data-sub="data">
+            <span class="icon">🗄️</span>
+            <span class="menu-text">
+              <strong>Data Management</strong>
+              <small>Saved powers, history, and backups</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" data-sub="about">
+            <span class="icon">ℹ️</span>
+            <span class="menu-text">
+              <strong>About ARCANOVA</strong>
+              <small>App information, version, and credits</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+
+        <!--Profile-->
+        <div class="sub-page settings-card" id="sub-profile" hidden>
+          <button class="back-btn" data-back>‹ Settings</button>
+          <div class="profile-hero">
+            <div class="avatar big" id="heroAvatar">👤</div>
+            <h2 id="heroName">Arcane Explorer</h2>
+            <p class="handle" id="heroHandle">@arcane_explorer</p>
+            <p id="heroBio" class="empty"></p>
+            <span class="rank" id="heroRank">Novice Explorer</span>
           </div>
-          <p id="backupMsg" class="empty" style="text-align: left"></p>
+
+          <div class="stats">
+            <div>
+              <strong id="statGenerated">0</strong>
+              <span>Generated</span>
+            </div>
+            <div>
+              <strong id="statCollected">0</strong>
+              <span>Created</span>
+            </div>
+            <div>
+              <strong id="statFavorites">0</strong>
+              <span>Favorites</span>
+            </div>
+          </div>
+
+          <h3 class="section">Edit Profile</h3>
+          <div class="form">
+            <label
+              >Display name (also shown on your creations)
+              <input
+                type="text"
+                id="writerInput"
+                maxlength="30"
+                placeholder="Your pen name"
+              />
+            </label>
+            <label
+              >Username
+              <input
+                type="text"
+                id="usernameInput"
+                maxlength="20"
+                placeholder="arcane_explorer"
+              />
+            </label>
+            <label
+              >Bio
+              <textarea id="bioInput" rows="3" maxlength="160"></textarea>
+            </label>
+            <label
+              >Favorite power
+              <select id="favPowerSelect"></select>
+            </label>
+            <label
+              >Website link (Wattpad, etc.)
+              <input
+                type="text"
+                id="websiteInput"
+                maxlength="120"
+                placeholder="https://www.wattpad.com/user/..."
+              />
+            </label>
+            <label
+              >Profile picture
+              <input
+                type="text"
+                disabled
+                placeholder="Available when accounts launch"
+              />
+            </label>
+
+            <div class="setting-row">
+              <button id="saveProfileBtn" type="button">Save profile</button>
+              <button id="resetProfileBtn" type="button">Reset profile</button>
+            </div>
+            <p id="profileMsg" class="empty" style="text-align: left"></p>
+          </div>
+        </div>
+
+        <!--Preferences-->
+        <div class="sub-page settings-card" id="sub-preferences" hidden>
+          <button class="back-btn" data-back>‹ Settings</button>
+          <h2 class="section-title">Preferences</h2>
+          <div class="form">
+            <div class="setting-row">
+              <label
+                >Theme
+                <select id="themeSelect">
+                  <option value="auto">Match my device</option>
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                </select>
+              </label>
+              <label
+                >Font
+                <select id="fontSelect">
+                  <option value="serif">Classic serif</option>
+                  <option value="book">Book style</option>
+                  <option value="sans">Clean sans serif</option>
+                  <option value="mono">Typewriter</option>
+                </select>
+              </label>
+              <label
+                >Accent color
+                <input type="color" id="accentInput" value="#b79cff" />
+              </label>
+              <button id="resetThemeBtn" type="button">Reset</button>
+            </div>
+            <label
+              >Language
+              <select id="prefLanguage">
+                <option value="en">English</option>
+              </select>
+            </label>
+            <p class="empty" style="text-align: left">
+              Animations, sound and reveal are saved now; their effects arrive
+              in a later update.
+            </p>
+          </div>
+        </div>
+
+        <!--Notifications-->
+        <div class="sub-page settings-card" id="sub-notifications" hidden>
+          <button class="back-btn" data-back>‹ Settings</button>
+          <h2 class="section-title">Notifications</h2>
+          <div class="form">
+            <label class="check">
+              <input type="checkbox" data-notif="features" checked /> New
+              feature announcements
+            </label>
+            <label class="check">
+              <input type="checkbox" data-notif="updates" checked /> Application
+              updates
+            </label>
+            <label class="check">
+              <input type="checkbox" data-notif="daily" /> Daily random power
+              reminder (optional)
+            </label>
+            <label class="check">
+              <input type="checkbox" data-notif="collection" /> Saved collection
+              reminders
+            </label>
+            <label class="check">
+              <input type="checkbox" data-notif="events" checked /> Special
+              events
+            </label>
+            <p class="empty" style="text-align: left">
+              Your choices are saved. Delivery of reminders is added once
+              accounts are live.
+            </p>
+          </div>
+        </div>
+
+        <!--Privacy & Securtiy-->
+        <div class="sub-page settings-card" id="sub-privacy" hidden>
+          <button class="back-btn" data-back>‹ Settings</button>
+          <h2 class="section-title">Privacy &amp; Security</h2>
+          <div class="form">
+            <label
+              >Profile visibility
+              <select id="visibilitySelect">
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+              </select>
+            </label>
+            <p class="empty" style="text-align: left">
+              Change password, change email, active sessions and account
+              deletion unlock when you sign in (next update).
+            </p>
+            <p>
+              <a href="#" class="link" data-sub="about">Privacy Policy</a>
+              <a href="#" class="link" data-sub="about">Terms of Service</a>
+            </p>
+          </div>
+        </div>
+
+        <!--Data Management-->
+        <div class="sub-page settings-card" id="sub-data" hidden>
+          <button class="back-btn" data-back>‹ Settings</button>
+          <h2 class="section-title">Data Management</h2>
+          <div class="form">
+            <h3 class="section">Backup</h3>
+            <p class="empty" style="text-align: left">
+              Your favorites, profiles, creations, and settings are saved only
+              in this browser. Download a backup to keep them safe or move them
+              to another device.
+            </p>
+            <div class="setting-row">
+              <button id="exportBtn" type="button">Export backup</button>
+              <button id="importBtn" type="button">Import backup</button>
+              <input
+                type="file"
+                id="importFile"
+                accept=".json,application/json"
+                hidden
+              />
+            </div>
+            <p id="backupMsg" class="empty" style="text-align: left"></p>
+
+            <h3 class="section">Copy format</h3>
+            <label
+              >Format used by every Copy button
+              <select id="formatSelect">
+                <option value="plain">Plain text</option>
+                <option value="wattpad">Wattpad (bold/italic)</option>
+              </select>
+            </label>
+
+            <h3 class="section">Clean up</h3>
+            <div class="setting-row">
+              <button id="clearHistoryBtn" type="button">
+                Clear randomization history
+              </button>
+              <button id="deleteSavedBtn" type="button">
+                Delete saved powers
+              </button>
+              <button id="resetAllBtn" type="button">
+                Reset application data
+              </button>
+            </div>
+            <p id="dataMsg" class="empty" style="text-align: left"></p>
+          </div>
+        </div>
+
+        <!--About-->
+        <div class="sub-page settings-card" id="sub-about" hidden>
+          <button class="back-btn" data-back>‹ Settings</button>
+          <div class="profile-hero">
+            <div class="avatar big">
+              <img
+                src="icons/icon-192.png"
+                alt="ARCANOVA logo"
+                width="72"
+                height="72"
+              />
+            </div>
+            <h2>ARCANOVA</h2>
+            <p class="handle">
+              Version
+              <span id="appVersion"></span>
+            </p>
+          </div>
+          <p>
+            ARCANOVA is a randomizer for writers: roll powers with skills,
+            chants, weaknesses, secrets and example scenes for your characters.
+          </p>
+          <h3 class="section">Developer</h3>
+          <p>Created by <em>(PinkEclipse_)</em>.</p>
+          <h3 class="section">Credits</h3>
+          <p>
+            Starter powers, scenes and chants written for ARCANOVA.
+            Real-language chants are approximate.
+          </p>
+          <h3 class="section">Legal</h3>
+          <p class="empty" style="text-align: left">
+            Terms of Service and Privacy Policy will be published before
+            accounts launch.
+          </p>
         </div>
       </section>
     </main>

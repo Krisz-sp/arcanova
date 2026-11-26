@@ -66,6 +66,7 @@ async function loadData() {
   renderProfiles();
   renderFavorites();
   writerInput.value = getWriter();
+  populateProfileSettings();
 }
 
 function addOption(select, value, label) {
@@ -160,6 +161,9 @@ function roll() {
     slot.power = picked;
     used.add(picked.id);
   });
+
+  statusbar.generated += slots.filter((s) => !s.locked).length;
+  saveStats();
 
   render();
 }
@@ -811,10 +815,6 @@ function refreshPowerLists() {
   renderFavorites();
 }
 
-writerInput.addEventListener("change", () => {
-  localStorage.setItem(WRITER_KEY, writerInput.value.trim());
-});
-
 function populateCreatorForm() {
   cGenre.innerHTML = "";
   genres.forEach((g) => addOption(cGenre, g.id, g.label));
@@ -1066,7 +1066,7 @@ function backupMessage(text) {
 exportBtn.addEventListener("click", () => {
   const backup = {
     app: "ARCANOVA",
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     favorites,
     profiles,
@@ -1159,6 +1159,16 @@ importFile.addEventListener("change", async () => {
         localStorage.setItem(WRITER_KEY, data.writer);
         writerInput.value = data.writer;
       }
+
+      if (data.profile && typeof data.profile === "object") {
+        profile = { ...DEFAULT_PROFILE, ...data.profile };
+        saveProfileData();
+      }
+
+      if (data.stats && typeof data.stats === "object") {
+        stats = { generated: 0, ...data.stats };
+        saveStats();
+      }
     }
 
     saveProfiles();
@@ -1176,12 +1186,222 @@ importFile.addEventListener("change", async () => {
   }
 });
 
+const APP_VERSION = "0.1.0";
+const PROFILE_KEY = "arcanova-profile";
+const STATS_KEY = "arcanova-stats";
+const PREFS_KEY = "arcanova-prefs";
+const DEFAULT_PROFILE = {
+  username: "",
+  bio: "",
+  favPower: "",
+  website: "",
+  visibility: "public",
+};
+
+let profile = { ...DEFAULT_PROFILE, ...safeLoad(PROFILE_KEY, {}) };
+let stats = { generated: 0, ...safeLoad(STATS_KEY, {}) };
+let prefs = {
+  animations: true,
+  sound: false,
+  reveal: true,
+  language: "en",
+  notif: {},
+  ...safeLoad(PREFS_KEY, {}),
+};
+
+function safeLoad(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const saveProfileData = () =>
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+
+function saveStats() {
+  localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  renderProfileHeader();
+}
+
+const savePrefs = () => localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+
+const usernameInput = $("usernameInput");
+const bioInput = $("bioInput");
+const favPowerSelect = $("favPowerSelect");
+const websiteInput = $("websiteInput");
+const visibilityInput = $("visibilityInput");
+const profileMsg = $("profileMsg");
+const dataMsg = $("dataMsg");
+
+function rankFor(n) {
+  if (n >= 500) return "Arcane Master";
+  if (n >= 100) return "Seasoned Mage";
+  if (n >= 25) return "Adept";
+  return "Novice Explorer";
+}
+
+function renderProfileHeader() {
+  const name = getWriter() || "Arcane Explorer";
+  const handle = "@" + (profile.username || "arcane_explorer");
+  const power = powers.find((p) => p.id === profile.favPower);
+  ["menuName", "heroName"].forEach((id) => ($(id).textContent = name));
+  ["menuHandle", "heroHandle"].forEach((id) => ($(id).textContent = handle));
+  $("heroBio").textContent =
+    profile.bio || "Discovering the extraordinary, one power at a time.";
+  $("heroRank").textContent = rankFor(stats.generated);
+  $("statGenerated").textContent = stats.generated;
+  $("statCollected").textContent = creations.length;
+  $("statFavorites").textContent = favorites.length;
+  $("appVersion").textContent = APP_VERSION;
+  $("heroBio").title = power ? "Favorite power: " + power.name : "";
+}
+
+function populateProfileSettings() {
+  favPowerSelect.innerHTML = "";
+  addOption(favPowerSelect, "", "None yet");
+  powers.forEach((p) => addOption(favPowerSelect, p.id, p.name));
+  favPowerSelect.value = profile.favPower;
+  usernameInput.value = profile.username;
+  bioInput.value = profile.bio;
+  websiteInput.value = profile.website;
+  visibilityInput.value = profile.visibility;
+  $("prefAnimations").checked = prefs.animations;
+  $("prefSound").checked = prefs.sound;
+  $("prefReveal").checked = prefs.reveal;
+  $("prefLanguage").checked = prefs.language;
+  document.querySelectorAll("[data-notif]").forEach((box) => {
+    const saved = prefs.notif[box.dataset.notif];
+    if (saved !== undefined) box.checked = saved;
+  });
+  renderProfileHeader();
+}
+
+$("saveProfileBtn").addEventListener("click", () => {
+  const name = writerInput.value.trim();
+  const site = websiteInput.value.trim();
+  if (site && !/^https?:\/\//i.test(site)) {
+    profileMsg.textContent = "Website must start with http:// or https://";
+    return;
+  }
+
+  localStorage.setItem(WRITER_KEY, name);
+  profile.username = usernameInput.value
+    .trim()
+    .replace(/[^a-zA-Z0-9_]/g, "")
+    .toLowerCase();
+  usernameInput.value = profile.username;
+  profile.bio = bioInput.value.trim();
+  profile.favPower = favPowerSelect.value;
+  profile.website = site;
+  saveProfileData();
+  renderProfileHeader();
+  profileMsg.textContent = "Profile saved.";
+});
+
+$("resetProfileBtn").addEventListener("click", () => {
+  if (!confirm("Reset your profile details? Your creations are kept.")) return;
+  profile = { ...DEFAULT_PROFILE };
+  saveProfileData();
+  localStorage.removeItem(WRITER_KEY);
+  writerInput.value = "";
+  populateProfileSettings();
+  profileMsg.textContent = "Profile reset.";
+});
+
+visibilitySelect.addEventListener("change", () => {
+  profile.visibility = visibilitySelect.value;
+  saveProfileData();
+});
+
+[
+  ["prefAnimations", "animations"],
+  ["prefSound", "sound"],
+  ["prefReveal", "reveal"],
+].forEach(([id, key]) => {
+  $(id).addEventListener("change", () => {
+    prefs[key] = $(id).checked;
+    savePrefs();
+  });
+});
+
+$("prefLanguage").addEventListener("change", () => {
+  prefs.language = $("prefLanguage").value;
+  savePrefs();
+});
+document.querySelectorAll("[data-notif]").forEach((box) => {
+  box.addEventListener("change", () => {
+    prefs.notif[box.dataset.notif] = box.checked;
+    savePrefs();
+  });
+});
+
+//Clean-up buttons
+$("clearHistoryBtn").addEventListener("click", () => {
+  if (!confirm("Reset your roll counter to 0?")) return;
+  stats.generated = 0;
+  saveStats();
+  dataMsg.textContent = "Randomization history cleared.";
+});
+
+$("deleteSavedBtn").addEventListener("click", () => {
+  if (
+    !confirm(
+      "Remove all favorites? (Your creations and profiles are not touched.",
+    )
+  )
+    return;
+  favorites = [];
+  saveFavorites();
+  renderFavorites();
+  renderProfileHeader();
+  if (slots.length > 0) render();
+  dataMsg.textContent = "Saved powers cleared.";
+});
+
+$("resetAllBtn").addEventListener("click", () => {
+  if (
+    !confirm(
+      "Erase ALL ARCANOVA data in this browser? Download a backup first. This can't be undone.",
+    )
+  )
+    return;
+  if (!confirm("Really erase everything?")) return;
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith("arcanova-"))
+    .forEach((k) => localStorage.removeItem(k));
+  location.reload();
+});
+
+//Settings menu navigation
+function showSub(name) {
+  $("settingsMenu").hidden = name !== "";
+  document.querySelectorAll(".sub-page").forEach((p) => {
+    p.hidden = p.id !== "sub-" + name;
+  });
+  if (name === "profile" || name === "") renderProfileHeader();
+}
+
+document.querySelectorAll("#tab-settings [data-sub]").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    showSub(el.dataset.sub);
+    window.scrollTo(0, 0);
+  });
+});
+
+document
+  .querySelectorAll("[data-back]")
+  .forEach((btn) => btn.addEventListener("click", () => showSub("")));
+
 //Navigation
 const TABS = ["roll", "mixer", "profiles", "creations", "library", "settings"];
 
 function showTab() {
   const name = location.hash.replace("#", "");
   const active = TABS.includes(name) ? name : "roll";
+  if (active !== "settings") showSub("");
 
   TABS.forEach((t) => {
     $("tab-" + t).hidden = t !== active;
