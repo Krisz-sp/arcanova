@@ -1,0 +1,47 @@
+[
+  {
+    "id": "fantasy",
+    "label": "Fantasy",
+    "subcategories": ["elementals", "wizards", "fae", "dragonkin"]
+  },
+  {
+    "id": "mythology",
+    "label": "Mythology",
+    "subcategories": ["greek", "roman", "norse", "egyptian", "celtic"]
+  },
+  {
+    "id": "supernatural",
+    "label": "Supernatural",
+    "subcategories": ["vampires", "werewolves", "witches", "ghosts", "demons"]
+  },
+  {
+    "id": "scifi",
+    "label": "Sci-Fi",
+    "subcategories": ["cyborgs", "psionics", "aliens", "time-space"]
+  },
+  {
+    "id": "superhero",
+    "label": "Superhero",
+    "subcategories": ["mutants", "tech-enhanced", "vigilantes"]
+  },
+  {
+    "id": "fairytale",
+    "label": "Fairy Tale",
+    "subcategories": ["curses", "enchanted-objects", "villains"]
+  },
+  {
+    "id": "dystopian",
+    "label": "Dystopian",
+    "subcategories": ["engineered", "rebels", "surveillance"]
+  },
+  {
+    "id": "horror",
+    "label": "Horror",
+    "subcategories": ["eldritch", "possessed", "cursed"]
+  },
+  {
+    "id": "anime",
+    "label": "Anime",
+    "subcategories": ["shonen", "magical-girl", "isekai"]
+  }
+]

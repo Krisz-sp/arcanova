@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARCANOVA</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#12101a" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>ARCANOVA</h1>
+      <nav class="tabs" id="tabs">
+        <a href="#roll" data-tab="roll">🎲 <span>Roll</span></a>
+        <a href="#mixer" data-tab="mixer">⚗️ <span>Mixer</span></a>
+        <a href="#profiles" data-tab="profiles">👤 <span>Profiles</span></a>
+        <a href="#creations" data-tab="creations">✨ <span>Create</span></a>
+        <a href="#library" data-tab="library">★ <span>Library</span></a>
+        <a href="#settings" data-tab="settings">⚙️ <span>Settings</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tab-roll" class="tab-page">
+        <details class="panel">
+          <summary>Filters</summary>
+          <div class="controls">
+            <label
+              >Genre
+              <select id="genreSelect"></select
+            ></label>
+            <label
+              >Sub-category
+              <select id="subSelect"></select
+            ></label>
+            <label
+              >Rarity
+              <select id="raritySelect"></select
+            ></label>
+            <label
+              >Power tier
+              <select id="tierSelect"></select
+            ></label>
+            <label
+              >Alignment
+              <select id="alignSelect"></select
+            ></label>
+            <label
+              >Content rating
+              <select id="ratingSelect"></select
+            ></label>
+            <label
+              >Character level
+              <select id="levelSelect"></select
+            ></label>
+            <label
+              >Characters to roll
+              <select id="countSelect"></select
+            ></label>
+            <label
+              >Include custom powers
+              <input type="checkbox" id="includeMine" checked
+            /></label>
+          </div>
+        </details>
+
+        <div class="controls">
+          <label
+            >Your character's name (optional)
+            <input
+              type="text"
+              id="nameInput"
+              placeholder="Replaces the name in example scenes"
+              maxlength="30"
+          /></label>
+        </div>
+
+        <div class="actions">
+          <button id="rollBtn">Roll</button>
+          <button id="copyAllBtn">Copy all</button>
+        </div>
+
+        <div id="results"></div>
+      </section>
+
+      <section id="tab-mixer" class="tab-page" hidden>
+        <h2 class="section-title">Power Mixer</h2>
+        <div class="controls">
+          <label
+            >Power A
+            <select id="mixA"></select
+          ></label>
+          <label
+            >Power B
+            <select id="mixB"></select
+          ></label>
+        </div>
+        <div class="actions">
+          <button id="mixBtn">Mix</button>
+          <button id="mixRandomBtn">Random pair</button>
+        </div>
+        <div id="mixResult"></div>
+      </section>
+
+      <section id="tab-profiles" class="tab-page" hidden>
+        <h2 class="section-title">Character Profiles</h2>
+        <form id="profileForm" class="panel form">
+          <label
+            >Name <input type="text" id="pName" maxlength="40" required
+          /></label>
+          <label>Age <input type="text" id="pAge" maxlength="20" /></label>
+          <label
+            >Role
+            <input
+              type="text"
+              id="pRole"
+              maxlength="60"
+              placeholder="e.g. rogue, healer, rival"
+          /></label>
+          <label
+            >Personality <textarea id="pPersonality" rows="3"></textarea>
+          </label>
+          <label
+            >Backstory <textarea id="pBackstory" rows="4"></textarea>
+          </label>
+          <label
+            >Power
+            <select id="pPower"></select
+          ></label>
+          <label
+            >Power level
+            <select id="pLevel"></select
+          ></label>
+          <button type="submit">Save profile</button>
+        </form>
+        <div id="profileList"></div>
+      </section>
+
+      <section id="tab-creations" class="tab-page" hidden>
+        <h2 class="section-title">My Creations</h2>
+        <form id="creationForm" class="panel form">
+          <label
+            >Power name <input type="text" id="cName" maxlength="60" required
+          /></label>
+          <label
+            >Genre
+            <select id="cGenre"></select
+          ></label>
+          <label
+            >Sub-category
+            <select id="cSub"></select
+          ></label>
+          <label
+            >Rarity
+            <select id="cRarity"></select
+          ></label>
+          <label
+            >Tier
+            <select id="cTier"></select
+          ></label>
+          <label
+            >Alignment
+            <select id="cAlign"></select
+          ></label>
+          <label
+            >Content rating
+            <select id="cRating"></select
+          ></label>
+
+          <h3 class="section">Skills (at least 4)</h3>
+          <div id="cSkills"></div>
+          <button type="button" id="addSkillBtn">+ Add Skill</button>
+
+          <h3 class="section">Extras</h3>
+          <label
+            >Weakness
+            <textarea id="cWeak" rows="2" maxlength="300" required></textarea>
+          </label>
+          <label
+            >Limit
+            <textarea id="cLimit" rows="2" maxlength="300" required></textarea>
+          </label>
+          <label
+            >Ultimate name
+            <input type="text" id="cUltName" maxlength="60" required
+          /></label>
+          <label
+            >Ultimate description
+            <textarea
+              id="cUltDesc"
+              rows="2"
+              maxlength="300"
+              required
+            ></textarea>
+          </label>
+          <label
+            >Ultimate chant
+            <input type="text" id="cUltChant" maxlength="80" required
+          /></label>
+          <label
+            >Chant language
+            <input
+              type="text"
+              id="cUltLang"
+              maxlength="40"
+              placeholder="e.g. Latin, or your own invented one"
+          /></label>
+          <label
+            >Chant meaning <input type="text" id="cUltMeaning" maxlength="80"
+          /></label>
+          <label
+            >Secret twist
+            <textarea id="cTwist" rows="2" maxlength="300" required></textarea>
+          </label>
+
+          <h3 class="section">Example scene (optional)</h3>
+          <label
+            >Scene title <input type="text" id="cSceneTitle" maxlength="60"
+          /></label>
+          <label
+            >Character name used in the scene
+            <input type="text" id="cSceneChar" maxlength="30"
+          /></label>
+          <label
+            >Unlocks at level
+            <input type="number" id="cSceneLevel" min="1" max="10" value="10"
+          /></label>
+          <label
+            >Scene (one paragraph per line)
+            <textarea id="cSceneText" rows="8" maxlength="4000"></textarea>
+          </label>
+
+          <label
+            >Visibility
+            <select id="cVisibility">
+              <option value="private">Private (only me)</option>
+              <option value="share">
+                Share globally (goes live when sharing opens)
+              </option>
+            </select></label
+          >
+
+          <button type="submit" id="saveCreationBtn">Save creation</button>
+          <button type="button" id="cancelEditBtn" hidden>
+            Cancel editing
+          </button>
+        </form>
+        <div id="creationList"></div>
+      </section>
+
+      <section id="tab-library" class="tab-page" hidden>
+        <h2 class="section-title">Favorites</h2>
+        <div id="favorites"></div>
+      </section>
+
+      <section id="tab-settings" class="tab-page" hidden>
+        <div class="panel">
+          <h2 class="section-title">Appearance</h2>
+          <div class="setting-row">
+            <label
+              >Theme
+              <select id="themeSelect">
+                <option value="auto">Match my device</option>
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select></label
+            >
+            <label
+              >Font
+              <select id="fontSelect">
+                <option value="serif">Classic serif</option>
+                <option value="book">Book style</option>
+                <option value="sans">Clean sans serif</option>
+                <option value="mono">Typewriter</option>
+              </select></label
+            >
+            <label
+              >Accent color
+              <input type="color" id="accentInput" value="#b79cff"
+            /></label>
+            <button id="resetThemeBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title">Copy format</h2>
+          <label
+            >Format used by every Copy button
+            <select id="formatSelect">
+              <option value="plain">Plain text</option>
+              <option value="wattpad">Wattpad (bold/italic)</option>
+            </select></label
+          >
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title">Writer name</h2>
+          <label
+            >Shown on your creations
+            <input
+              type="text"
+              id="writerInput"
+              maxlength="30"
+              placeholder="Your pen name"
+          /></label>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title">Backup</h2>
+          <p class="empty" style="text-align: left">
+            Your favorites, profiles, creations, and settings are saved only in
+            this browser. Download a backup file to keep them safe or move them
+            to another device.
+          </p>
+          <div class="setting-row">
+            <button id="exportBtn">Download backup</button>
+            <button id="importBtn">Restore from backup</button>
+            <input
+              type="file"
+              id="importFile"
+              accept=".json,application/json"
+              hidden
+            />
+          </div>
+          <p id="backupMsg" class="empty" style="text-align: left"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

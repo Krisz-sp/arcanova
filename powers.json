@@ -1,0 +1,1391 @@
+[
+  {
+    "id": "frost-manipulation",
+    "name": "Frost Manipulation",
+    "genre": "fantasy",
+    "subcategory": "elementals",
+    "rarity": "rare",
+    "tier": 3,
+    "alignment": "neutral",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Frost Walker",
+        "description": "Leave a path of ice with every step, letting you cross water and slide at high speed.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Gelu, viam aperi",
+          "language": "Latin",
+          "meaning": "Frost, open the way",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Frost Mist",
+        "description": "Release a freezing fog that hides allies and slows enemies.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Nebula gelida",
+          "language": "Latin",
+          "meaning": "Icy mist",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Ice Lance",
+        "description": "Form a spear of ice and hurl it with deadly accuracy.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Hasta glaciei",
+          "language": "Latin",
+          "meaning": "Spear of ice",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Glacier Wall",
+        "description": "Raise a massive barrier of ice that blocks attacks.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Murus glaciei",
+          "language": "Latin",
+          "meaning": "Wall of ice",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Intense heat drains the user's strength twice as fast.",
+      "limit": "Cannot create ice without a nearby source of moisture or cold air.",
+      "ultimate": {
+        "name": "Absolute Zero",
+        "description": "Freeze everything in a wide area, including time-sensitive magic.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Silentium aeternum",
+          "language": "Latin",
+          "meaning": "Eternal Silence",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The user's power is slowly freezing their own heart."
+    },
+    "exampleScene": {
+      "title": "The Price of Silence",
+      "characterName": "Kael",
+      "skill": "Absolute Zero",
+      "unlockLevel": 10,
+      "text": [
+        "The battlefield was collapsing.",
+        "Flames consumed the ruined buildings, the ground trembled beneath the enemy's advancing army, and the few remaining warriors struggled to stand. At the center of the destruction stood Kael, his clothes torn and his breathing unsteady.",
+        "His frost abilities had reached their limit. Even the moisture in the air seemed to disappear beneath the overwhelming heat.",
+        "Across the battlefield, the enemy commander raised his hand, preparing one final attack.",
+        "Kael looked at his fallen companions. He had promised to protect them, yet every attempt had brought him closer to defeat.",
+        "Then, he lowered his head.",
+        "\"Is this... really the end?\"",
+        "A faint frost spread across his fingertips. His eyes slowly turned pale blue, and the temperature around him began to drop.",
+        "He whispered:",
+        "\"Silentium aeternum.\"",
+        "A wave of supernatural cold erupted from Kael's body.",
+        "The flames stopped dancing. Falling debris froze in midair. The battlefield transformed into a frozen landscape as enormous ice formations spread across the ground.",
+        "Even the enemy's magical attacks became suspended, trapped within the expanding frost.",
+        "For one impossible moment, the entire battlefield stood still. There was no screaming, no explosions, no movement.",
+        "Only silence.",
+        "When the frozen mist finally cleared, Kael stood alone in the center of a massive frozen field.",
+        "His ultimate had saved his companions, but something was wrong. He tried to move his fingers. They barely responded.",
+        "A thin layer of frost had formed across his chest, spreading toward his heart.",
+        "He had won the battle.",
+        "But Absolute Zero was beginning to claim its price."
+      ]
+    }
+  },
+  {
+    "id": "shadow-manipulation",
+    "name": "Shadow Manipulation",
+    "genre": "fantasy",
+    "subcategory": "elementals",
+    "rarity": "epic",
+    "tier": 4,
+    "alignment": "neutral",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Shadow Step",
+        "description": "Merge with nearby shadows and emerge from another shadow within range.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Umbra, porta me",
+          "language": "Latin",
+          "meaning": "Shadow, carry me",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Dark Veil",
+        "description": "Surround yourself with a veil of darkness that conceals your presence.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Velum tenebrarum",
+          "language": "Latin",
+          "meaning": "Veil of darkness",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Shadow Clone",
+        "description": "Create a temporary shadow duplicate that can move independently and mimic your actions.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Imago umbrae",
+          "language": "Latin",
+          "meaning": "Image of the shadow",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Nightmare Binding",
+        "description": "Manifest shadowy restraints that temporarily immobilize a target.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Vincula noctis",
+          "language": "Latin",
+          "meaning": "Chains of the night",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Bright, concentrated light weakens shadow constructs and makes abilities harder to maintain.",
+      "limit": "Requires existing shadows or sufficiently dim surroundings to use advanced abilities.",
+      "ultimate": {
+        "name": "Eternal Eclipse",
+        "description": "Transform a vast area into a supernatural twilight realm where shadows become extensions of the user's will.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Eclipsis aeternus",
+          "language": "Latin",
+          "meaning": "Eternal eclipse",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The user's shadow occasionally moves independently, revealing memories and secrets the user has forgotten."
+    },
+    "exampleScene": {
+      "title": "The Shadow That Stayed",
+      "characterName": "Veyra",
+      "skill": "Shadow Step",
+      "unlockLevel": 1,
+      "text": [
+        "The guards had sealed every door in the vault, but they had forgotten about the lamps.",
+        "Veyra pressed herself against the cold wall as the patrol's torchlight swept the corridor, stretching and shrinking the shadows across the stone. Two guards. Twenty paces. No way out but forward.",
+        "At the far end, a pillar cast a shadow, black and perfectly still.",
+        "\"Umbra, porta me,\" she whispered.",
+        "The floor seemed to tilt. The darkness folded over her like cold water, and for one breath she was nowhere at all.",
+        "Then she stepped out of the pillar's shadow, twenty paces away, behind the guards.",
+        "They never turned. She slipped through the archway into the inner chamber, her heart hammering.",
+        "It was only at the door that she noticed her shadow had not followed.",
+        "It was still on the far wall where she had started, one arm raised, pointing at the guards' lantern.",
+        "And in that flickering light, she remembered a night in a burning house that she had spent years forgetting."
+      ]
+    }
+  },
+  {
+    "id": "storm-calling",
+    "name": "Storm Calling",
+    "genre": "mythology",
+    "subcategory": "greek",
+    "rarity": "epic",
+    "tier": 4,
+    "alignment": "light",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Static Touch",
+        "description": "Charge your hands with lightning to stun anything you touch.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Astrape, egeire",
+          "language": "Ancient Greek",
+          "meaning": "Lightning, awaken",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Thunderclap",
+        "description": "Release a shockwave of sound that staggers everyone nearby.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Bronte, boa",
+          "language": "Ancient Greek",
+          "meaning": "Thunder, roar",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Wind Rider",
+        "description": "Ride the air currents to glide or leap great distances.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Anemos, phere me",
+          "language": "Ancient Greek",
+          "meaning": "Wind, carry me",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Skybreaker",
+        "description": "Call a single bolt of lightning down onto a target.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Keraune, katelthe",
+          "language": "Ancient Greek",
+          "meaning": "Thunderbolt, descend",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "The power fades underground or in sealed rooms where the sky can't be seen.",
+      "limit": "Each major strike leaves the user's muscles numb for a full minute.",
+      "ultimate": {
+        "name": "Wrath of the Heavens",
+        "description": "Summon a storm that covers the whole sky and strikes at the user's will.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Ouranos orgizetai",
+          "language": "Ancient Greek",
+          "meaning": "The sky is angered",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The power is a loan from a god who may call it back at any time."
+    },
+    "exampleScene": {
+      "title": "A Borrowed Sky",
+      "characterName": "Theron",
+      "skill": "Skybreaker",
+      "unlockLevel": 7,
+      "text": [
+        "The temple's roof had collapsed an hour ago, which was the only reason Theron could still see the sky.",
+        "He stood in the ruined courtyard as the raiders closed in from three sides, their torches bright against the dusk. Above them, the clouds had begun to turn.",
+        "Thunder rolled, low and distant. It was waiting for him.",
+        "\"Keraune, katelthe,\" Theron said, lifting his hand.",
+        "The sky split white.",
+        "The bolt struck the lead raider's shield with a crack like the world breaking, and the others scattered, ears ringing, hair standing on end.",
+        "Theron stumbled. His arm hung numb from the shoulder to the fingertips, and his knees gave way beneath him. He had expected that.",
+        "He had not expected the pause.",
+        "For a single heartbeat before the lightning fell, the clouds had held perfectly still, as though something above them was deciding whether to answer.",
+        "The raiders fled. Theron stayed on his knees in the ringing quiet, staring upward.",
+        "The sky was silent. But he knew, with a cold certainty, that next time it might say no."
+      ]
+    }
+  },
+  {
+    "id": "blood-manipulation",
+    "name": "Blood Manipulation",
+    "genre": "supernatural",
+    "subcategory": "vampires",
+    "rarity": "rare",
+    "tier": 3,
+    "alignment": "dark",
+    "contentRating": "teen",
+    "skills": [
+      {
+        "name": "Blood Thread",
+        "description": "Pull blood into thin cords that bind or tangle a target.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Sanguis, nectere",
+          "language": "Latin",
+          "meaning": "Blood, bind",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Crimson Mend",
+        "description": "Close wounds by guiding blood back into the body.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Sanguis, sana",
+          "language": "Latin",
+          "meaning": "Blood, heal",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Hemorrhage",
+        "description": "Make blood burst outward from a wounded target.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Sanguis, rumpe",
+          "language": "Latin",
+          "meaning": "Blood, burst",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Blood Puppet",
+        "description": "Take control of a weakened target's movements through their blood.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Sanguis, pare",
+          "language": "Latin",
+          "meaning": "Blood, obey",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Needs fresh blood to recharge, and weakens quickly without it.",
+      "limit": "Can only control blood within the user's line of sight.",
+      "ultimate": {
+        "name": "Crimson Tide",
+        "description": "Turn every drop of blood in a wide area into a crushing wave.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Mare sanguinis",
+          "language": "Latin",
+          "meaning": "Sea of blood",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The user's own blood answers to an ancient vampire who can hear every command they give."
+    },
+    "exampleScene": {
+      "title": "A Sea That Remembers",
+      "characterName": "Veyra",
+      "skill": "Crimson Tide",
+      "unlockLevel": 10,
+      "text": [
+        "The courtyard had fallen silent. Around Veyra, the battle had left its mark on every stone, every broken pillar, every soul still standing.",
+        "She could barely remain upright. Her hands trembled, and the blood she had commanded throughout the battle no longer answered her calls.",
+        "The enemy commander approached, certain that she had nothing left.",
+        "\"You've exhausted your gift,\" he said.",
+        "Veyra looked down at the crimson traces scattered across the ruined courtyard. Then she felt it—a second heartbeat, deep beneath her own.",
+        "Something ancient stirred.",
+        "\"Mare sanguinis,\" she whispered.",
+        "The ground shuddered.",
+        "Every crimson drop across the battlefield rose into the air, gathering into a vast, swirling tide. It moved like a living ocean, towering above the ruins before crashing down around the enemy forces, sweeping away their weapons and breaking their formation.",
+        "The battlefield was transformed. Silence followed the terrible roar of the crimson wave.",
+        "Veyra lowered her hand, expecting exhaustion. Instead, she heard a voice.",
+        "\"At last,\" it whispered.",
+        "She froze. The voice had not come from the battlefield, nor from anyone standing before her.",
+        "\"Who are you?\" she asked.",
+        "A second heartbeat answered hers.",
+        "\"You have been calling me with every command, little one. Did you truly believe the blood was yours alone?\"",
+        "Veyra stared at her trembling hands. For the first time, she wondered whether she had awakened her ultimate ability—or simply reminded something ancient that she was still alive."
+      ]
+    }
+  },
+  {
+    "id": "runecraft",
+    "name": "Runecraft",
+    "genre": "mythology",
+    "subcategory": "norse",
+    "rarity": "epic",
+    "tier": 3,
+    "alignment": "light",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Spark Rune",
+        "description": "Carve a rune that bursts into flame the moment it is touched or stepped on.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Eldr, kveik",
+          "language": "Old Norse",
+          "meaning": "Fire, kindle",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Ward Rune",
+        "description": "Carve a rune that raises a wall of pale light, strong enough to stop several attackers at once.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Vorn, ris",
+          "language": "Old Norse",
+          "meaning": "Defense, rise",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Binding Rune",
+        "description": "Carve a rune that locks a target in place, as if the ground itself had grown hands.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Bond, haltu",
+          "language": "Old Norse",
+          "meaning": "Bonds, hold",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Rune-Sight",
+        "description": "See the hidden runes on people, objects, and places, revealing curses, lies, and old magic.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Sja, runar",
+          "language": "Old Norse",
+          "meaning": "See, runes",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "A rune that is smudged, scratched, or carved crooked fails, and sometimes backfires.",
+      "limit": "Only three runes can stay active at once, and each one fades at the next sunrise.",
+      "ultimate": {
+        "name": "Rune of Fate",
+        "description": "Carve a single rune that rewrites what is about to happen, turning one certain outcome into another.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Orlog, breyt",
+          "language": "Old Norse",
+          "meaning": "Fate, change",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The runes were never invented. They are the surviving words of a silenced god, and every rune the user carves makes it easier for that god to speak through them."
+    },
+    "exampleScene": {
+      "title": "What the Stone Said",
+      "characterName": "Astrid",
+      "skill": "Ward Rune",
+      "unlockLevel": 3,
+      "text": [
+        "The snow had buried the road by midday, and the dead had found them by dusk.",
+        "Astrid knelt on the frozen ground with her knife in her fist. Behind her, the villagers huddled together, too frightened to cry. Ahead, the draugr dragged themselves up the pass, their armor rusted, their eyes burning like cold embers.",
+        "Her fingers were numb. She carved anyway.",
+        "One line. Another. A third, deeper than the others, until the knife scraped the stone beneath the snow.",
+        "\"Vorn, ris,\" she whispered.",
+        "The rune flared the color of dying coals. A wall of pale light rose from the ground and stood between the living and the dead.",
+        "The first draugr struck it and shattered into frost.",
+        "The second never made it that far.",
+        "Astrid let out a breath she hadn't known she was holding. Behind her, the villagers were safe.",
+        "Then she looked down at the rune.",
+        "The lines she had carved were not the lines she remembered. The cuts were deeper, the shape older, and a faint whisper rose from the stone, too soft to be a voice.",
+        "It was saying her name.",
+        "She had never taught the rune her name."
+      ]
+    }
+  },
+  {
+    "id": "lunar-instinct",
+    "name": "Lunar Instinct",
+    "genre": "supernatural",
+    "subcategory": "werewolves",
+    "rarity": "rare",
+    "tier": 3,
+    "alignment": "neutral",
+    "contentRating": "teen",
+    "skills": [
+      {
+        "name": "Hunter's Sense",
+        "description": "Sharpen smell and hearing until you can track a heartbeat through a crowded street or a forest.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Narr vael",
+          "language": "Ulvaric (constructed)",
+          "meaning": "Scent, awaken",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Moonlit Strength",
+        "description": "Gain raw strength and speed that grow stronger the brighter the moon is.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Mael kesh",
+          "language": "Ulvaric (constructed)",
+          "meaning": "Moon, strength",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Pack Call",
+        "description": "Send out a howl that only allies can hear, telling them where you are and when you need help.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Thal ruun",
+          "language": "Ulvaric (constructed)",
+          "meaning": "Pack, howl",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Beast Shift",
+        "description": "Partly or fully transform, gaining claws, fangs, and the senses of a wolf.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Ulv, sha",
+          "language": "Ulvaric (constructed)",
+          "meaning": "Wolf, come forth",
+          "approximate": false
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "The power weakens under a new moon, and silver burns slowly and refuses to heal.",
+      "limit": "A transformation lasts until dawn, and every shift makes the next one harder to end.",
+      "ultimate": {
+        "name": "Full Moon Ascension",
+        "description": "Become a towering moonlit wolf with overwhelming strength, healing, and a howl that can be heard for miles.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Mael rakh, ulv rakh",
+          "language": "Ulvaric (constructed)",
+          "meaning": "Moon unchained, wolf unchained",
+          "approximate": false
+        }
+      },
+      "secretTwist": "The wolf is not a curse. It is a second mind that has been protecting the user all along, and it has started to want things of its own."
+    },
+    "exampleScene": {
+      "title": "Let Me",
+      "characterName": "Mira",
+      "skill": "Beast Shift",
+      "unlockLevel": 7,
+      "text": [
+        "The hunters had learned to be quiet, but the forest was louder than they knew.",
+        "Mira crouched behind the fallen oak, one hand over her little brother's mouth, the other pressed to the cold earth. She could smell the oil on their rifles. Gun oil, wet leather, and the sour sweat of men who were afraid of something and hunting it anyway.",
+        "Five of them. Maybe six.",
+        "The moon hung low behind the clouds, thin and silver, barely there.",
+        "It would be enough.",
+        "\"Ulv, sha,\" she breathed.",
+        "Heat tore her spine. Her nails darkened and lengthened, and her vision sharpened until she could count the heartbeats in the trees. The forest rushed in around her, every scent and sound, brighter than daylight.",
+        "The nearest hunter turned. His flashlight swept across the oak and stopped.",
+        "Mira rose.",
+        "For a moment, she could not tell where she ended and the wolf began.",
+        "Then a voice that was not hers, calm and patient, murmured through her skull.",
+        "\"Let me.\"",
+        "It was not a command. It was a request.",
+        "And that frightened her more than the hunters did."
+      ]
+    }
+  },
+  {
+    "id": "mindsight",
+    "name": "Mindsight",
+    "genre": "scifi",
+    "subcategory": "psionics",
+    "rarity": "epic",
+    "tier": 4,
+    "alignment": "neutral",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Surface Read",
+        "description": "Hear the thoughts a person is thinking right now, like overhearing a conversation through a wall.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Pensoj, montriĝu",
+          "language": "Esperanto",
+          "meaning": "Thoughts, reveal yourself.",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Thought Whisper",
+        "description": "Place a thought into someone's mind in a voice that sounds like their own.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Voĉo sen buŝo",
+          "language": "Esperanto",
+          "meaning": "A voice without a mouth",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Mind Shield",
+        "description": "Wall off your thoughts so that other psychics, scanners, and interrogators hear only static.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Mia menso, mia muro",
+          "language": "Esperanto",
+          "meaning": "My mind, my wall",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Memory Echo",
+        "description": "Replay a memory someone is recalling, seeing and hearing it as they did.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Memoro, resonu",
+          "language": "Esperanto",
+          "meaning": "Memory, resound",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Loud, crowded places turn every thought into noise, causing headaches and nosebleeds.",
+      "limit": "Reaches only minds within about thirty meters, and only minds the user can see.",
+      "ultimate": {
+        "name": "Hive Link",
+        "description": "Join dozens of minds into one network, sharing senses, skills, and plans instantly.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Ni estas unu",
+          "language": "Esperanto",
+          "meaning": "We are one",
+          "approximate": true
+        }
+      },
+      "secretTwist": "Every mind the user reads leaves an echo behind. Somewhere in the chorus of borrowed thoughts is one voice that has never belonged to anyone they have met."
+    },
+    "exampleScene": {
+      "title": "A Voice Without a Mouth",
+      "characterName": "Juno",
+      "skill": "Thought Whisper",
+      "unlockLevel": 3,
+      "text": [
+        "The airlock door was sealed, the alarms had gone quiet, and the man holding the engineer hostage was shaking.",
+        "Juno stood twenty meters away with her hands raised, her pulse steady. Her mind was not.",
+        "Every thought in the corridor pressed against her skull. The hostage's terror. The guards' impatience. And beneath it all, from the man with the pistol, a single looping thought: I can't go back, I can't go back, I can't go back.",
+        "She closed her eyes.",
+        "\"Voĉo sen buŝo,\" she whispered",
+        "Her thought slipped into his like a key into a lock. You don't have to go back, she told him, in a voice that was his own. Nobody is sending you back.",
+        "His grip loosened. The pistol dipped.",
+        "The engineer scrambled away. The guards rushed in. It was over in seconds.",
+        "Juno opened her eyes and leaned against the wall, exhausted. Around her, the quiet thoughts of the station returned, soft as static.",
+        "Then she noticed something.",
+        "Among them was a single thought she was sure she had never heard from anyone in that room.",
+        "Good, it said. Now do it again."
+      ]
+    }
+  },
+  {
+    "id": "bargainsmith",
+    "name": "Bargainsmith",
+    "genre": "fairytale",
+    "subcategory": "curses",
+    "rarity": "legendary",
+    "tier": 4,
+    "alignment": "dark",
+    "contentRating": "teen",
+    "skills": [
+      {
+        "name": "Price Tag",
+        "description": "See the one thing a person wants most, glowing like a coin behind their eyes.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Sag mir, was du begehrst",
+          "language": "German",
+          "meaning": "Tell me what you desire",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Fair Trade",
+        "description": "Swap one small trait with another person, such as your speed for their strength, for as long as the deal stands.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Gleich um gleich",
+          "language": "German",
+          "meaning": "Like for like",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Binding Word",
+        "description": "Turn a spoken promise into a golden thread that physically forces both sides to keep it.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Dein Wort ist dein Band",
+          "language": "German",
+          "meaning": "Your word is your bond",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Borrowed Luck",
+        "description": "Pledge something precious to draw on a stranger's good fortune for a single moment.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Glück zum Pfand",
+          "language": "German",
+          "meaning": "Luck as a pledge",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "The user can never lie inside a bargain, and breaking their own word shatters the power for a full season.",
+      "limit": "A bargain needs the other side's clear consent, and every bargain costs the user something too.",
+      "ultimate": {
+        "name": "The Final Clause",
+        "description": "Write one unbreakable term into any bargain, binding even gods, curses, and death itself.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Der Handel ist besiegelt",
+          "language": "German",
+          "meaning": "The deal is sealed",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The user's first bargain was made before they were born, by an ancestor. The power is a loan, and the collector is already on the road."
+    },
+    "exampleScene": {
+      "title": "The Toll",
+      "characterName": "Rowan",
+      "skill": "Binding Word",
+      "unlockLevel": 5,
+      "text": [
+        "The bridge warden did not like visitors, and it liked bargains even less.",
+        "It rose from beneath the stone arch, all moss and river-cold limbs, and blocked the path with a body wider than the road. Behind Rowan, the refugees waited in the rain, children asleep on their parents' shoulders.",
+        "\"Pay the toll,\" the warden rumbled, \"or turn back.\"",
+        "\"I have no coin,\" Rowan said. \"But I can offer a bargain.\"",
+        "She could see it already, as clear as a candle in the dark. The warden's greatest want: to be remembered. Not feared. Remembered.",
+        "\"Carry my people across, and I will tell your story in every village I pass, for as long as I live. Do you agree?\"",
+        "The warden considered this for a long time.",
+        "\"I agree.\"",
+        "\"Dein Wort ist dein Band,\" Rowan said softly.",
+        "A thin golden thread snapped tight between them, humming like a plucked string. The warden lowered its enormous arms, almost against its will, and bowed.",
+        "The refugees crossed in silence.",
+        "Only when the last child had reached the far bank did Rowan notice the cost.",
+        "A single strand in her braid had turned white.",
+        "Every bargain took something from both sides.",
+        "She had simply forgotten to ask what."
+      ]
+    }
+  },
+  {
+    "id": "resolve-surge",
+    "name": "Resolve Surge",
+    "genre": "anime",
+    "subcategory": "shonen",
+    "rarity": "uncommon",
+    "tier": 3,
+    "alignment": "light",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Heartbeat Rush",
+        "description": "Your speed and reflexes climb with every beat of your heart, the more excited you are.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Kokoro, moero",
+          "language": "Japanese",
+          "meaning": "Heart, burn",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Unbroken Guard",
+        "description": "Your body hardens while you are shielding someone else, taking hits that should have put you down.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Mamoru tame ni",
+          "language": "Japanese",
+          "meaning": "In order to protect",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Second Wind",
+        "description": "When you are close to collapse, recover stamina and clear your head for one more push.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Mada owaranai",
+          "language": "Japanese",
+          "meaning": "It isn't over yet",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Overdrive",
+        "description": "Go past your normal limits, gaining a burst of power that no training could explain.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Genkai wo koete",
+          "language": "Japanese",
+          "meaning": "Beyond the limit",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Doubt cuts the power in half, and a crushed spirit can shut it off completely.",
+      "limit": "Every surge borrows from the body's future, and the user collapses once it ends.",
+      "ultimate": {
+        "name": "Dawn Burst",
+        "description": "Release all stored willpower in one blazing strike that pushes back darkness for miles.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Yoake yo, kitare",
+          "language": "Japanese",
+          "meaning": "Dawn, come forth",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The power does not come from the user's will. It comes from the people who believe in them, and one of those people has stopped."
+    },
+    "exampleScene": {
+      "title": "The Cold Spot",
+      "characterName": "Haru",
+      "skill": "Overdrive",
+      "unlockLevel": 7,
+      "text": [
+        "The crowd had gone quiet, and Haru's legs had not.",
+        "He stood on the cracked arena floor, one knee trembling, blood in his mouth. Across from him, the champion stood untouched, arms folded, unimpressed.",
+        "\"Stay down,\" the champion said. \"You've already done enough.\"",
+        "Haru laughed, which hurt.",
+        "In the stands, he could see his friends. Mika, gripping the railing so hard her knuckles had turned white. Old Coach Daigo, who had stopped shouting an hour ago. All of them were waiting.",
+        "Not for a miracle. For him.",
+        "\"Genkai wo koete,\" Haru whispered.",
+        "His heart pounded once, twice, then faster, until the sound filled the whole arena. Golden light poured from his chest. The cracked floor trembled. Every ache in his body disappeared, and in its place came a great, bright certainty.",
+        "The champion's smile finally vanished.",
+        "Haru crossed the arena in a single step.",
+        "It wasn't until his fist landed that he felt it, a cold knot sinking into his chest, right where the light had been.",
+        "Somewhere in the stands, someone had stopped believing in him.",
+        "And the light dimmed a little."
+      ]
+    }
+  },
+  {
+    "id": "kinetic-hoard",
+    "name": "Kinetic Hoard",
+    "genre": "superhero",
+    "subcategory": "mutants",
+    "rarity": "rare",
+    "tier": 3,
+    "alignment": "light",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Soak",
+        "description": "Absorb the force of blows, falls, and blasts into your body and keep it as stored energy.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Ipunin mo ang lakas",
+          "language": "Filipino",
+          "meaning": "Gather the strength",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Rebound",
+        "description": "Release stored force through your palms, hurling it back at whatever struck you.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Ibalik mo",
+          "language": "Filipino",
+          "meaning": "Give it back",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Weightless Fall",
+        "description": "Store the force of a fall as you land, walking away from drops that should be fatal.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Gumaan ka",
+          "language": "Filipino",
+          "meaning": "Become light",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Shockwave Stride",
+        "description": "Spend stored energy to run at impossible speed, leaving cracked pavement in your wake.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Takbo, kidlat",
+          "language": "Filipino",
+          "meaning": "Run, lightning",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Stored force is felt as pain, and storing too much cracks the skin with light and can knock the user out.",
+      "limit": "Only force that physically touches the user can be stored, and it fades after a day.",
+      "ultimate": {
+        "name": "Overflow",
+        "description": "Release everything stored in one blast that flattens buildings and silences every sound nearby.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Pakawalan ang lahat",
+          "language": "Filipino",
+          "meaning": "Release it all",
+          "approximate": true
+        }
+      },
+      "secretTwist": "Force that is spent is never gone. Each release leaves bruises on a stranger somewhere, and that stranger has started looking for the user."
+    },
+    "exampleScene": {
+      "title": "Everything You Gave Me",
+      "characterName": "Dani",
+      "skill": "Rebound",
+      "unlockLevel": 3,
+      "text": [
+        "The parking structure had been shaking for ten seconds when the third floor finally gave way.",
+        "Dani threw herself in front of the stairwell door as concrete rained down, and the world became one enormous hit. Slab after slab slammed into her back, her shoulders, her arms. She felt every one of them, then felt them settle, packed into her bones like sparks in a jar.",
+        "Behind her, the commuters stumbled out into daylight, coughing and alive.",
+        "The next slab was the size of a bus.",
+        "It was also the last thing standing between her and the man who had set off the charges.",
+        "\"Ibalik mo,\" Dani gasped.",
+        "Every blow she had swallowed came roaring out through her palms. The slab flew sideways like a thrown door and hit the far wall hard enough to crack it.",
+        "The man dropped his detonator and ran.",
+        "Dani stayed standing for about three more seconds.",
+        "Then she looked at her forearms. Thin lines of golden light were crawling beneath the skin, spreading like cracks in glass.",
+        "She had stored too much again."
+      ]
+    }
+  },
+  {
+    "id": "blindspot",
+    "name": "Blindspot",
+    "genre": "dystopian",
+    "subcategory": "surveillance",
+    "rarity": "epic",
+    "tier": 3,
+    "alignment": "neutral",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Static Skin",
+        "description": "Cameras and drones see only digital snow where you stand.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Ojos cerrados",
+          "language": "Spanish",
+          "meaning": "Closed eyes",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Dead Signal",
+        "description": "Silence every phone, tracker, and radio within a few meters for as long as you stay calm.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Señal muerta",
+          "language": "Spanish",
+          "meaning": "Dead signal",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Forgotten Face",
+        "description": "People who look at you forget your face the moment they look away.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Olvida mi rostro",
+          "language": "Spanish",
+          "meaning": "Forget my face",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Ghost Door",
+        "description": "Scanners and locks treat you as nobody, which means nobody's access is denied.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Puerta fantasma",
+          "language": "Spanish",
+          "meaning": "Ghost door",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Mirrors and still water show the user clearly, and so do people who truly love them.",
+      "limit": "A racing heart breaks the effects, so fear and anger make the user visible again.",
+      "ultimate": {
+        "name": "City Blackout",
+        "description": "Shut down every camera, grid, and network across a whole district for a single minute.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Que se apague todo",
+          "language": "Spanish",
+          "meaning": "Let everything go out",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The system is not failing to see the user. Someone inside it sees them perfectly well and keeps choosing to look away."
+    },
+    "exampleScene": {
+      "title": "Nobody at the Gate",
+      "characterName": "Nira",
+      "skill": "Forgotten Face",
+      "unlockLevel": 5,
+      "text": [
+        "The checkpoint had seven cameras, three scanners, and one guard who had not blinked in a minute.",
+        "Nira walked toward them with her hands in her pockets and her pulse as slow as she could make it. Calm. Dull. Nothing worth remembering.",
+        "The guard raised his hand. \"Papers.\"",
+        "\"Olvida mi rostro,\" she murmured.",
+        "He stared straight at her, and his eyes slid off her face the way water slides off glass. His hand drifted down. He frowned at his empty scanner screen, then at the road behind her, as though he had forgotten why he'd raised it at all.",
+        "The cameras followed her through the gate and recorded nothing but bare pavement.",
+        "On the far side, Nira let out a shaky breath.",
+        "Then she noticed that the main camera above the gate had stopped turning.",
+        "It hadn't glitched. It had paused for half a second, deliberately, the way a person pauses before making a decision.",
+        "Whoever was watching the feed had seen her.",
+        "And had chosen to let her go."
+      ]
+    }
+  },
+  {
+    "id": "hollow-choir",
+    "name": "The Hollow Choir",
+    "genre": "horror",
+    "subcategory": "eldritch",
+    "rarity": "legendary",
+    "tier": 4,
+    "alignment": "dark",
+    "contentRating": "teen",
+    "skills": [
+      {
+        "name": "Unease",
+        "description": "Make anyone nearby feel watched, with prickling skin and a certainty that something is just out of sight.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Ael vhoth",
+          "language": "Abyssal tongue (constructed)",
+          "meaning": "Eyes, open",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Half-Heard Voice",
+        "description": "Place a whisper just behind a target's ear, using words they almost recognize.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Shul nareth",
+          "language": "Abyssal tongue (constructed)",
+          "meaning": "Voice, behind you",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Tidal Dread",
+        "description": "Release a wave of pure terror that sends crowds fleeing without knowing why.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Morr khaal",
+          "language": "Abyssal tongue (constructed)",
+          "meaning": "Dread, rise",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Maw Door",
+        "description": "Open a hole in any shadow and step out of another dark place, however far away.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Zhal ur",
+          "language": "Abyssal tongue (constructed)",
+          "meaning": "Door, deep",
+          "approximate": false
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Warm firelight and familiar, steady voices weaken the Choir and can drive it away.",
+      "limit": "The power works only in dim light, and every use opens the way a little wider for whatever is listening.",
+      "ultimate": {
+        "name": "The Choir Sings",
+        "description": "Everyone within earshot hears the true song and drops to their knees, unable to move or look away.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Vhor sul'kaan, vhor sul'kaan",
+          "language": "Abyssal tongue (constructed)",
+          "meaning": "Hear it now, hear it now",
+          "approximate": false
+        }
+      },
+      "secretTwist": "The Choir is not hunting anyone. It is a warning, and the dread it causes is what people feel when something is already close."
+    },
+    "exampleScene": {
+      "title": "The Wrong Direction",
+      "characterName": "Ines",
+      "skill": "Tidal Dread",
+      "unlockLevel": 5,
+      "text": [
+        "The congregation had cornered her at the end of the chapel, forty robed figures with forty candles and one shared smile.",
+        "Ines had run out of tricks and she had run out of corridors. All she had left was the dark pooling behind her, and the thing that lived in it.",
+        "\"Morr khaal,\" she whispered.",
+        "The candles guttered together. A sound rose in the rafters, a chorus of many voices, none of them breathing, singing a note too low to hear and too deep to ignore.",
+        "The smiles left their faces one by one.",
+        "The leader dropped his candle. The others followed, stumbling backward, tangled in their robes, screaming as they shoved through the doors.",
+        "Ines slumped against the cold stone, shaking and alive.",
+        "It took her a moment to notice that they had not been looking at her.",
+        "Every one of them had been staring past her shoulder, into the dark of the apse.",
+        "Slowly, she turned.",
+        "The shadows there were already looking back.",
+        "And the song was no longer coming from her."
+      ]
+    }
+  },
+  {
+    "id": "scales-of-maat",
+    "name": "Scales of Ma'at",
+    "genre": "mythology",
+    "subcategory": "egyptian",
+    "rarity": "legendary",
+    "tier": 4,
+    "alignment": "light",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Weigh Words",
+        "description": "Feel whether a spoken statement is true as a weight or lightness in your chest.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Maat, sedjem",
+          "language": "Khemri (constructed, Egyptian-inspired)",
+          "meaning": "Truth, listen",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Heart Weight",
+        "description": "Make a target's guilt a real weight in their chest, slowing them and weakening their grip.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Ib, khet",
+          "language": "Khemri (constructed, Egyptian-inspired)",
+          "meaning": "Heart, weigh",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Feather Step",
+        "description": "Become light as a feather and walk across sand, water, or thin air for a few breaths.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Shu nefer",
+          "language": "Khemri (constructed, Egyptian-inspired)",
+          "meaning": "Light, rise",
+          "approximate": false
+        }
+      },
+      {
+        "name": "Jackal Gate",
+        "description": "Open a door in any tomb or shadow that leads to the quiet halls of the dead, and back out again.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Wep duat",
+          "language": "Khemri (constructed, Egyptian-inspired)",
+          "meaning": "Open the Duat",
+          "approximate": false
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "The user cannot lie, even to themselves, and a single lie makes the scales tip against them.",
+      "limit": "The scales judge only what a person believes about themselves, so anyone who sincerely believes a lie passes untouched.",
+      "ultimate": {
+        "name": "Judgment of the Dead",
+        "description": "A great golden scale appears over a wide area, where the guilty collapse and the innocent are healed.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Maat sen, maat hem",
+          "language": "Khemri (constructed, Egyptian-inspired)",
+          "meaning": "Truth stands, truth speaks",
+          "approximate": false
+        }
+      },
+      "secretTwist": "The user's own heart was weighed long ago and came up heavier than the feather, and they have been living on borrowed time ever since."
+    },
+    "exampleScene": {
+      "title": "The Lighter Heart",
+      "characterName": "Amara",
+      "skill": "Heart Weight",
+      "unlockLevel": 3,
+      "text": [
+        "The thief had a knife, a stolen amulet, and a heart so heavy that Amara could feel it from across the museum.",
+        "She stepped out from behind the sarcophagus and held up one open hand.",
+        "\"Put it down,\" she said.",
+        "\"Why would I?\" He backed toward the exit, the blade trembling. \"You don't know me.\"",
+        "\"Ib, khet,\" Amara whispered.",
+        "A weight settled into his chest, invisible and absolute. His knees buckled. The knife clattered across the marble.",
+        "She felt the scale tip inside him, all the lies and small betrayals, and beneath them, something she had not expected.",
+        "He hadn't taken the amulet for money. He had taken it to bury with his mother, whom the museum had dug up forty years ago and never returned.",
+        "Amara's own chest tightened.",
+        "Then she felt another weight, lower and older than his, sinking in a heart that was her own.",
+        "It had been that heavy for a long time."
+      ]
+    }
+  },
+  {
+    "id": "fae-glamour",
+    "name": "Fae Glamour",
+    "genre": "fantasy",
+    "subcategory": "fae",
+    "rarity": "rare",
+    "tier": 3,
+    "alignment": "neutral",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Glamour Mask",
+        "description": "Wear a different face and voice for hours, convincing to everyone but the very observant.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Cruth eile",
+          "language": "Irish",
+          "meaning": "Another shape",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Fox Fire",
+        "description": "Call small blue flames that float where you point, lighting paths or leading travelers astray.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Tine sí",
+          "language": "Irish",
+          "meaning": "Fairy fire",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Thornpath",
+        "description": "Grow thorns and hedges from any soil, stone, or floor to block enemies or carve a safe path.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Lean an sceach",
+          "language": "Irish",
+          "meaning": "Follow the thorn",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Veilwalk",
+        "description": "Step into the thin place between worlds and travel unseen, emerging somewhere nearby.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Folaigh mé",
+          "language": "Irish",
+          "meaning": "Hide me",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Cold iron breaks every glamour and burns on contact.",
+      "limit": "The user cannot speak a direct lie, though they can mislead with perfectly true words.",
+      "ultimate": {
+        "name": "Hollow Hill",
+        "description": "Open a pocket realm inside a hill, where an hour passes as days outside and nothing unwelcome can enter.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Oscail Tír na nÓg",
+          "language": "Irish",
+          "meaning": "Open the Land of the Young",
+          "approximate": true
+        }
+      },
+      "secretTwist": "Every hour spent inside the Hollow Hill is taken from the user's own lifespan, and the Hill is keeping count."
+    },
+    "exampleScene": {
+      "title": "Nothing But the Truth",
+      "characterName": "Sorcha",
+      "skill": "Thornpath",
+      "unlockLevel": 5,
+      "text": [
+        "The cellar door was iron, the chains were iron, and the guard was already reaching for his keys.",
+        "Sorcha leaned against the wall, her wrists raw where the cuffs had burned through her glamour. Without it, she looked exactly like what she was.",
+        "\"Don't scream,\" the guard said. \"Nobody's coming.\"",
+        "\"I won't hurt you,\" she said, and it was the truest thing she had ever spoken. That was the trouble with her kind. Every word had to be true.",
+        "She pressed her palm to the damp floor, careful to touch only stone.",
+        "\"Lean an sceach.\"",
+        "Thorns burst through the cracks in the flagstones, green and swift, wrapping the guard's boots and climbing the walls. They tore the chains from their hooks and carved a narrow path to the stairs.",
+        "The guard yelled. Sorcha winced.",
+        "She had promised not to hurt him.",
+        "She spent the whole climb hoping the thorns remembered."
+      ]
+    }
+  },
+  {
+    "id": "hexknot",
+    "name": "Hexknot",
+    "genre": "supernatural",
+    "subcategory": "witches",
+    "rarity": "uncommon",
+    "tier": 2,
+    "alignment": "neutral",
+    "contentRating": "everyone",
+    "skills": [
+      {
+        "name": "Luck Knot",
+        "description": "Tie a small spell into a knot in red thread and keep it until you pull it loose.",
+        "unlockLevel": 1,
+        "chant": {
+          "text": "Nodo, tieni",
+          "language": "Italian",
+          "meaning": "Knot, hold",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Red Thread",
+        "description": "Use a thread taken from a person or object to lead you straight to them, however far.",
+        "unlockLevel": 3,
+        "chant": {
+          "text": "Filo rosso, guida",
+          "language": "Italian",
+          "meaning": "Red thread, guide",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Break the Eye",
+        "description": "Cut a curse or the evil eye off a person with one pull of the thread.",
+        "unlockLevel": 5,
+        "chant": {
+          "text": "Spezza il malocchio",
+          "language": "Italian",
+          "meaning": "Break the evil eye",
+          "approximate": true
+        }
+      },
+      {
+        "name": "Stitch the Wound",
+        "description": "Close cuts and bites with glowing thread, leaving only a faint red scar.",
+        "unlockLevel": 7,
+        "chant": {
+          "text": "Cuci la ferita",
+          "language": "Italian",
+          "meaning": "Stitch the wound",
+          "approximate": true
+        }
+      }
+    ],
+    "extras": {
+      "weakness": "Fire and scissors. Cutting a thread while its knot is active causes a painful backlash.",
+      "limit": "Each knot needs a thread from whatever it affects, and no more than seven can be held at once.",
+      "ultimate": {
+        "name": "The Great Unraveling",
+        "description": "Pull one thread and undo every spell, curse, and binding in a whole building, including the user's own.",
+        "unlockLevel": 10,
+        "chant": {
+          "text": "Sciogli ogni nodo",
+          "language": "Italian",
+          "meaning": "Undo every knot",
+          "approximate": true
+        }
+      },
+      "secretTwist": "The user's own life is held together by a single knot tied by their grandmother, and someone has found the other end."
+    },
+    "exampleScene": {
+      "title": "The Other End of the Thread",
+      "characterName": "Lucia",
+      "skill": "Red Thread",
+      "unlockLevel": 3,
+      "text": [
+        "The market was crowded, and the little boy's scarf was the only thing Lucia had to go on.",
+        "She pulled a single red thread from the wool, wound it once around her finger, and let it dangle in the sun.",
+        "\"Filo rosso, guida,\" she whispered.",
+        "The thread stiffened and drifted forward, humming faintly, tugging her past the fish sellers and into a narrow alley that smelled of old rain.",
+        "It stopped at a green door with a crooked handle.",
+        "Lucia reached for the handle, then froze.",
+        "The thread was trembling. Not like a compass needle. Like a fishing line.",
+        "Behind the door, someone had taken hold of the other end.",
+        "And very gently, they were pulling her in."
+      ]
+    }
+  }
+]
