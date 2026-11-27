@@ -1,4 +1,4 @@
-const CACHE = "arcanova-v1";
+const CACHE = "arcanova-v2";
 const FILES = [
   "./",
   "index.html",

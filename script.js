@@ -162,7 +162,7 @@ function roll() {
     used.add(picked.id);
   });
 
-  statusbar.generated += slots.filter((s) => !s.locked).length;
+  stats.generated += slots.filter((s) => !s.locked).length;
   saveStats();
 
   render();
@@ -1073,6 +1073,8 @@ exportBtn.addEventListener("click", () => {
     creations,
     writer: getWriter(),
     settings,
+    profile,
+    stats,
   };
 
   const blob = new Blob([JSON.stringify(backup, null, 2)], {
@@ -1197,6 +1199,7 @@ const DEFAULT_PROFILE = {
   website: "",
   visibility: "public",
 };
+const visibilitySelect = $("visibilitySelect");
 
 let profile = { ...DEFAULT_PROFILE, ...safeLoad(PROFILE_KEY, {}) };
 let stats = { generated: 0, ...safeLoad(STATS_KEY, {}) };
@@ -1266,11 +1269,11 @@ function populateProfileSettings() {
   usernameInput.value = profile.username;
   bioInput.value = profile.bio;
   websiteInput.value = profile.website;
-  visibilityInput.value = profile.visibility;
+  visibilitySelect.value = profile.visibility;
   $("prefAnimations").checked = prefs.animations;
   $("prefSound").checked = prefs.sound;
   $("prefReveal").checked = prefs.reveal;
-  $("prefLanguage").checked = prefs.language;
+  $("prefLanguage").value = prefs.language;
   document.querySelectorAll("[data-notif]").forEach((box) => {
     const saved = prefs.notif[box.dataset.notif];
     if (saved !== undefined) box.checked = saved;
