@@ -1234,7 +1234,6 @@ const usernameInput = $("usernameInput");
 const bioInput = $("bioInput");
 const favPowerSelect = $("favPowerSelect");
 const websiteInput = $("websiteInput");
-const visibilityInput = $("visibilityInput");
 const profileMsg = $("profileMsg");
 const dataMsg = $("dataMsg");
 
@@ -1351,7 +1350,7 @@ $("clearHistoryBtn").addEventListener("click", () => {
 $("deleteSavedBtn").addEventListener("click", () => {
   if (
     !confirm(
-      "Remove all favorites? (Your creations and profiles are not touched.",
+      "Remove all favorites? (Your creations and profiles are not touched.)",
     )
   )
     return;
@@ -1418,7 +1417,7 @@ function setAuthMode(mode) {
     ? "Create account"
     : forgot
       ? "Reset password"
-      : "Log in";
+      : "Welcome back";
   $("authSubmit").textContent = signup
     ? "Sign up"
     : forgot
@@ -1430,22 +1429,20 @@ function setAuthMode(mode) {
   $("passRow").hidden = forgot;
   $("authPass").required = !forgot;
   $("authPass").autocomplete = signup ? "new-password" : "current-password";
-  $("googleBtn").hidden = forgot;
-  $("toSignup").hidden = signup;
-  $("toForgot").hidden = forgot;
-  $("toLogin").hidden = mode === "login";
+  $("authTabs").hidden = forgot;
+  $("tabLogin").classList.toggle("active", mode === "login");
+  $("tabSignup").classList.toggle("active", signup);
+  $("googleRow").hidden = forgot;
+  $("toForgot").hidden = forgot || signup;
+  $("toLogin").hidden = !forgot;
 }
 
-$("toSignup").addEventListener("click", (e) => {
-  e.preventDefault();
-  setAuthMode("signup");
-});
-
+$("tabLogin").addEventListener("click", () => setAuthMode("login"));
+$("tabSignup").addEventListener("click", () => setAuthMode("signup"));
 $("toForgot").addEventListener("click", (e) => {
   e.preventDefault();
   setAuthMode("forgot");
 });
-
 $("toLogin").addEventListener("click", (e) => {
   e.preventDefault();
   setAuthMode("login");
@@ -1465,7 +1462,7 @@ authForm.addEventListener("submit", async (e) => {
           "Username must be 3-20 characters: letters, numbers, underscores.";
         return;
       }
-      const { error } = await sb.auth.signup({
+      const { error } = await sb.auth.signUp({
         email: id,
         password: pass,
         options: {
@@ -1522,7 +1519,7 @@ function friendlyAuthError(error) {
 
 $("googleBtn").addEventListener("click", async () => {
   const { error } = await sb.auth.signInWithOAuth({
-    provider: "gooogle",
+    provider: "google",
     options: {
       redirectTo: location.origin + "/#account",
     },

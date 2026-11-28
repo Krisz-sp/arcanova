@@ -478,3 +478,111 @@ textarea {
 .settings-card .setting-row select {
   width: auto;
 }
+/*Making the hidden attribute always win*/
+[hidden] {
+  display: none !important;
+}
+
+input[type="password"],
+input[type="email"] {
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+}
+/*Login or signup*/
+.auth-card {
+  max-width: 400px;
+  margin: 1.5rem auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 0 30px var(--glow);
+}
+.auth-logo {
+  border-radius: 16px;
+  margin-bottom: 0.5rem;
+}
+.auth-card h2 {
+  margin: 0.3rem 0;
+  color: var(--accent);
+}
+.auth-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.2rem;
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 1.2rem;
+}
+.auth-tabs button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.5rem;
+  color: var(--muted);
+}
+.auth-tabs button.active {
+  background: var(--accent-strong);
+  color: #fff;
+}
+.auth-form {
+  text-align: left;
+  display: grid;
+  gap: 0.9rem;
+}
+.auth-form label {
+  display: block;
+}
+.auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.3rem;
+  border-radius: 10px;
+  padding: 0.7rem;
+}
+.auth-form .primary {
+  width: 100%;
+  border-radius: 10px;
+  background: var(--accent-strong);
+  color: #fff;
+}
+.auth-msg {
+  min-height: 1.2rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.link.small {
+  font-size: 0.85rem;
+}
+#toForgot {
+  justify-self: end;
+  margin-top: -0.4rem;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--muted);
+  margin: 1rem 0;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+.google-btn {
+  width: 100%;
+  border-radius: 10px;
+}
