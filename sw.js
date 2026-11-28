@@ -1,7 +1,9 @@
-const CACHE = "arcanova-v9";
+const CACHE = "arcanova-v10";
 const FILES = [
   "./",
   "index.html",
+  "privacy.html",
+  "terms.html",
   "style.css",
   "script.js",
   "powers.json",
