@@ -1398,8 +1398,168 @@ document
   .querySelectorAll("[data-back]")
   .forEach((btn) => btn.addEventListener("click", () => showSub("")));
 
+//Accounts (Supabase)
+const SUPABASE_URL = "https://pthxuclrhmaczugzoydy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_J6ADGUc8CTFpWHRWuAI6sw_Sdx9rchX";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let authMode = "login"; //"login | "signup | "forgot"
+let currentUser = null;
+
+const authForm = $("authForm");
+const authMsg = $("authMsg");
+
+function setAuthMode(mode) {
+  authMode = mode;
+  authMsg.textContent = "";
+  const signup = mode === "signup";
+  const forgot = mode === "forgot";
+  $("authTitle").textContent = signup
+    ? "Create account"
+    : forgot
+      ? "Reset password"
+      : "Log in";
+  $("authSubmit").textContent = signup
+    ? "Sign up"
+    : forgot
+      ? "Send reset link"
+      : "Log in";
+  $("idLabel").textContent = signup || forgot ? "Email" : "Email or username";
+  $("usernameRow").hidden = !signup;
+  $("authUsername").required = signup;
+  $("passRow").hidden = forgot;
+  $("authPass").required = !forgot;
+  $("authPass").autocomplete = signup ? "new-password" : "current-password";
+  $("googleBtn").hidden = forgot;
+  $("toSignup").hidden = signup;
+  $("toForgot").hidden = forgot;
+  $("toLogin").hidden = mode === "login";
+}
+
+$("toSignup").addEventListener("click", (e) => {
+  e.preventDefault();
+  setAuthMode("signup");
+});
+
+$("toForgot").addEventListener("click", (e) => {
+  e.preventDefault();
+  setAuthMode("forgot");
+});
+
+$("toLogin").addEventListener("click", (e) => {
+  e.preventDefault();
+  setAuthMode("login");
+});
+
+authForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = $("authId").value.trim();
+  const pass = $("authPass").value;
+  authMsg.textContent = "Please wait...";
+
+  try {
+    if (authMode === "signup") {
+      const username = $("authUsername").value.trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        authMsg.textContent =
+          "Username must be 3-20 characters: letters, numbers, underscores.";
+        return;
+      }
+      const { error } = await sb.auth.signup({
+        email: id,
+        password: pass,
+        options: {
+          data: { username, display_name: username },
+          emailRedirectTo: location.origin + "/",
+        },
+      });
+      authMsg.textContent = error
+        ? friendlyAuthError(error)
+        : "Check your email to confirm your account, then log in.";
+    } else if (authMode === "forgot") {
+      const { error } = await sb.auth.resetPasswordForEmail(id, {
+        redirectTo: location.origin + "/#account",
+      });
+      authMsg.textContent = error
+        ? friendlyAuthError(error)
+        : "If that email has an account, a reset link is on its way.";
+    } else {
+      let email = id;
+      if (!id.includes("@")) {
+        const { data, error } = await sb.rpc("email_for_username", {
+          uname: id.toLowerCase(),
+        });
+        if (error || !data) {
+          authMsg.textContent = "Wrong username or password.";
+          return;
+        }
+        email = data;
+      }
+      const { error } = await sb.auth.signInWithPassword({
+        email,
+        password: pass,
+      });
+      authMsg.textContent = error ? friendlyAuthError(error) : "";
+    }
+  } catch (err) {
+    console.error(err);
+    authMsg.textContent = "Something went wrong. Try again.";
+  }
+});
+
+function friendlyAuthError(error) {
+  const m = (error.message || "").toLowerCase();
+  if (m.includes("invalid login")) return "Wrong email/username or password.";
+  if (m.includes("already registered"))
+    return "That email already has an account.";
+  if (m.includes("confirm"))
+    return "Please confirm your email first (check your inbox).";
+  if (m.includes("username") || m.includes("duplicate"))
+    return "That username is taken.";
+  if (m.includes("password")) return error.message;
+  return "Couldn't complete that. " + error.message;
+}
+
+$("googleBtn").addEventListener("click", async () => {
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: "gooogle",
+    options: {
+      redirectTo: location.origin + "/#account",
+    },
+  });
+  if (error) authMsg.textContent = friendlyAuthError(error);
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  await sb.auth.signOut();
+});
+
+function renderAuthState(user) {
+  currentUser = user;
+  $("authBox").hidden = !!user;
+  $("accountBox").hidden = !user;
+  if (user) $("accEmail").textContent = user.email;
+}
+
+sb.auth.onAuthStateChange((_event, session) => {
+  renderAuthState(session ? session.user : null);
+});
+
+sb.auth
+  .getSession()
+  .then(({ data }) => renderAuthState(data.session ? data.session.user : null));
+setAuthMode("login");
+
 //Navigation
-const TABS = ["roll", "mixer", "profiles", "creations", "library", "settings"];
+const TABS = [
+  "roll",
+  "mixer",
+  "profiles",
+  "creations",
+  "library",
+  "settings",
+  "account",
+];
 
 function showTab() {
   const name = location.hash.replace("#", "");

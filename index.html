@@ -19,6 +19,7 @@
         <a href="#creations" data-tab="creations">✨ <span>Create</span></a>
         <a href="#library" data-tab="library">★ <span>Library</span></a>
         <a href="#settings" data-tab="settings">⚙️ <span>Settings</span></a>
+        <a href="#account" data-tab="account">🔐 <span>Account</span></a>
       </nav>
     </header>
 
@@ -598,8 +599,61 @@
           </p>
         </div>
       </section>
+
+      <section id="tab-account" class="tab-page" hidden>
+        <!--Signed out-->
+        <div id="authBox" class="settings-card">
+          <h2 class="section-title" id="authTitle">Log in</h2>
+          <form id="authForm" class="form">
+            <label id="usernameRow" hidden
+              >Username
+              <input
+                type="text"
+                id="authUsername"
+                maxlength="20"
+                autocomplete="username"
+              />
+            </label>
+            <label>
+              <span id="idLabel">Email or username</span>
+              <input type="text" id="authId" autocomplete="username" required />
+            </label>
+            <label id="passRow"
+              >Password
+              <input
+                type="password"
+                id="authPass"
+                minlength="8"
+                autocomplete="current-password"
+                required
+              />
+            </label>
+            <button type="submit" id="authSubmit">Log in</button>
+            <p id="authMsg" class="empty" style="text-align: left"></p>
+          </form>
+
+          <div class="setting-row">
+            <button type="button" id="googleBtn">Continue with Google</button>
+          </div>
+          <p>
+            <a href="#" class="link" id="toSignup">Create an account</a>
+            <a href="#" class="link" id="toForgot">Forgot password?</a>
+            <a href="#" class="link" id="toLogin" hidden>Back to log in</a>
+          </p>
+        </div>
+
+        <!--Signed in-->
+        <div id="accountBox" class="settings-card" hidden>
+          <h2 class="section-title">Your account</h2>
+          <p>Signed in as <strong id="accEmail"></strong></p>
+          <div class="setting-row">
+            <button type="button" id="logoutBtn">Log out</button>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
   </body>
 </html>
