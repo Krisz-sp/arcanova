@@ -1516,7 +1516,7 @@ authForm.addEventListener("submit", async (e) => {
         : "Check your email to confirm your account, then log in.";
     } else if (authMode === "forgot") {
       const { error } = await sb.auth.resetPasswordForEmail(id, {
-        redirectTo: location.origin + "/#account",
+        redirectTo: location.origin + "/",
       });
       authMsg.textContent = error
         ? friendlyAuthError(error)
@@ -1561,9 +1561,7 @@ function friendlyAuthError(error) {
 $("googleBtn").addEventListener("click", async () => {
   const { error } = await sb.auth.signInWithOAuth({
     provider: "google",
-    options: {
-      redirectTo: location.origin + "/#account",
-    },
+    options: { redirectTo: location.origin + "/" },
   });
   if (error) authMsg.textContent = friendlyAuthError(error);
 });
