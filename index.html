@@ -19,7 +19,6 @@
         <a href="#creations" data-tab="creations">✨ <span>Create</span></a>
         <a href="#library" data-tab="library">★ <span>Library</span></a>
         <a href="#settings" data-tab="settings">⚙️ <span>Settings</span></a>
-        <a href="#account" data-tab="account">🔐 <span>Account</span></a>
       </nav>
     </header>
 
@@ -497,6 +496,14 @@
           <button class="back-btn" data-back>‹ Settings</button>
           <h2 class="section-title">Privacy &amp; Security</h2>
           <div class="form">
+            <div class="setting-row">
+              <span id="privacyStatus" class="empty">Not signed in.</span>
+              <button type="button" id="privSignin">Sign in</button>
+              <button type="button" data-logout id="privLogout" hidden>
+                Log out
+              </button>
+            </div>
+
             <label
               >Profile visibility
               <select id="visibilitySelect">
@@ -662,6 +669,7 @@
           <a href="#" class="link small" id="toLogin" hidden
             >‹ Back to log in</a
           >
+          <a href="#roll" class="link small" id="authLater">Maybe later</a>
         </div>
 
         <!--Signed in-->
@@ -669,11 +677,26 @@
           <h2 class="section-title">Your account</h2>
           <p>Signed in as <strong id="accEmail"></strong></p>
           <div class="setting-row">
-            <button type="button" id="logoutBtn">Log out</button>
+            <button type="button" data-logout>Log out</button>
           </div>
         </div>
       </section>
     </main>
+
+    <div id="signinPrompt" class="signin-prompt" hidden>
+      <div class="signin-text">
+        <strong>Sign in for more experience</strong>
+        <span
+          >Save your creations, share them with other writers, and build your
+          profile.</span
+        >
+      </div>
+
+      <div class="signin-actions">
+        <button type="button" id="promptSignin" class="primary">Sign in</button>
+        <button type="button" id="promptLater">Later</button>
+      </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>

@@ -1248,6 +1248,14 @@ function renderProfileHeader() {
   const name = getWriter() || "Arcane Explorer";
   const handle = "@" + (profile.username || "arcane_explorer");
   const power = powers.find((p) => p.id === profile.favPower);
+  ["menuAvatar", "heroAvatar"].forEach((id) => {
+    const el = $(id);
+    if (profile.avatar) {
+      el.innerHTML = `<img src="${esc(profile.avatar)}" alt="" referrerpolicy="no-referrer" />`;
+    } else {
+      el.textContent = "👤";
+    }
+  });
   ["menuName", "heroName"].forEach((id) => ($(id).textContent = name));
   ["menuHandle", "heroHandle"].forEach((id) => ($(id).textContent = handle));
   $("heroBio").textContent =
@@ -1280,26 +1288,54 @@ function populateProfileSettings() {
   renderProfileHeader();
 }
 
-$("saveProfileBtn").addEventListener("click", () => {
+$("saveProfileBtn").addEventListener("click", async () => {
   const name = writerInput.value.trim();
   const site = websiteInput.value.trim();
+  const username = usernameInput.value
+    .trim()
+    .replace(/[^a-zA-Z0-9_]/g, "")
+    .toLowerCase();
+
   if (site && !/^https?:\/\//i.test(site)) {
     profileMsg.textContent = "Website must start with http:// or https://";
     return;
   }
+  if (currentUser && (username.length < 3 || username.length > 20)) {
+    profileMsg.textContent = "Username must be 3-20 characters.";
+    return;
+  }
+
+  if (currentUser) {
+    const { error } = await sb
+      .from("profiles")
+      .update({
+        display_name: name,
+        username,
+        bio: bioInput.value.trim(),
+        website: site,
+        favorite_power: favPowerSelect.value,
+      })
+      .eq("id", currentUser.id);
+    if (error) {
+      profileMsg.textContent =
+        error.code === "23505"
+          ? "That username is taken."
+          : "Couldn't save: " + error.message;
+      return;
+    }
+  }
 
   localStorage.setItem(WRITER_KEY, name);
-  profile.username = usernameInput.value
-    .trim()
-    .replace(/[^a-zA-Z0-9_]/g, "")
-    .toLowerCase();
-  usernameInput.value = profile.username;
+  profile.username = username;
+  usernameInput.value = username;
   profile.bio = bioInput.value.trim();
   profile.favPower = favPowerSelect.value;
   profile.website = site;
   saveProfileData();
   renderProfileHeader();
-  profileMsg.textContent = "Profile saved.";
+  profileMsg.textContent = currentUser
+    ? "Profile saved to your account."
+    : "Profile saved on this device.";
 });
 
 $("resetProfileBtn").addEventListener("click", () => {
@@ -1312,11 +1348,16 @@ $("resetProfileBtn").addEventListener("click", () => {
   profileMsg.textContent = "Profile reset.";
 });
 
-visibilitySelect.addEventListener("change", () => {
+visibilitySelect.addEventListener("change", async () => {
   profile.visibility = visibilitySelect.value;
   saveProfileData();
+  if (currentUser) {
+    await sb
+      .from("profiles")
+      .update({ visibility: profile.visibility })
+      .eq("id", currentUser.id);
+  }
 });
-
 [
   ["prefAnimations", "animations"],
   ["prefSound", "sound"],
@@ -1527,19 +1568,100 @@ $("googleBtn").addEventListener("click", async () => {
   if (error) authMsg.textContent = friendlyAuthError(error);
 });
 
-$("logoutBtn").addEventListener("click", async () => {
-  await sb.auth.signOut();
+document.querySelectorAll("[data-logout]").forEach((btn) =>
+  btn.addEventListener("click", async () => {
+    await sb.auth.signOut();
+  }),
+);
+
+//Sign-in prompt
+const LATER_KEY = "arcanova-signin-later";
+let authKnown = false; //true once someone signed in
+
+function updateSigninPrompt() {
+  const later = Number(localStorage.getItem(LATER_KEY) || 0) > Date.now();
+  const onLogin = location.hash === "#account";
+  $("signinPrompt").hidden = !authKnown || !!currentUser || later || onLogin;
+}
+
+$("promptSignin").addEventListener("click", () => {
+  location.hash = "#account";
 });
+$("privSignin").addEventListener("click", () => {
+  location.hash = "#account";
+});
+$("promptLater").addEventListener("click", () => {
+  localStorage.setItem(LATER_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+  updateSigninPrompt();
+});
+
+async function loadAccountProfile(user) {
+  const { data, error } = await sb
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .single();
+  if (error || !data) {
+    console.error(error);
+    return;
+  }
+
+  //Using google name
+  let display = data.display_name;
+  if (!display) {
+    display = user.user_metadata.full_name || user.user_metadata.name || "";
+    if (display) {
+      await sb
+        .from("profiles")
+        .update({ display_name: display })
+        .eq("id", user.id);
+    }
+  }
+
+  localStorage.setItem(WRITER_KEY, display);
+  profile = {
+    ...profile,
+    username: data.username,
+    bio: data.bio,
+    favPower: data.favorite_power,
+    website: data.website,
+    visibility: data.visibility,
+    avatar: data.avatar_url || user.user_metadata.avatar_url || "",
+  };
+  saveProfileData();
+  writerInput.value = display;
+  populateProfileSettings();
+}
 
 function renderAuthState(user) {
   currentUser = user;
+  authKnown = true;
   $("authBox").hidden = !!user;
   $("accountBox").hidden = !user;
-  if (user) $("accEmail").textContent = user.email;
+  $("privSignin").hidden = !!user;
+  $("privLogout").hidden = !user;
+  $("privacyStatus").textContent = user
+    ? "Signed in as " + user.email
+    : "Not signed in.";
+  if (user) {
+    $("accEmail").textContent = user.email;
+    loadAccountProfile(user);
+  }
+  updateSigninPrompt();
 }
 
-sb.auth.onAuthStateChange((_event, session) => {
+sb.auth.onAuthStateChange((event, session) => {
   renderAuthState(session ? session.user : null);
+  if (event === "SIGNED_IN" && location.hash === "#account") {
+    location.hash = "#roll";
+  }
+  if (event === "SIGNED_OUT") {
+    profile = { ...DEFAULT_PROFILE };
+    saveProfileData();
+    localStorage.removeItem(WRITER_KEY);
+    writerInput.value = "";
+    populateProfileSettings();
+  }
 });
 
 sb.auth
@@ -1570,6 +1692,7 @@ function showTab() {
   document.querySelectorAll("#tabs a").forEach((a) => {
     a.classList.toggle("active", a.dataset.tab === active);
   });
+  updateSigninPrompt();
 
   window.scrollTo(0, 0);
 }
