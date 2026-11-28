@@ -672,6 +672,36 @@
           <a href="#roll" class="link small" id="authLater">Maybe later</a>
         </div>
 
+        <!--Set new password-->
+        <div id="resetBox" class="authCard" hidden>
+          <h2>Set a new password</h2>
+          <p class="auth-sub">Choose a new password for your account.</p>
+          <form id="resetForm" class="auth-form">
+            <label
+              >New password
+              <input
+                type="password"
+                id="newPass"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+            <label
+              >Confirm password
+              <input
+                type="password"
+                id="newPass2"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+            <button type="submit" class="primary">Save new password</button>
+            <p id="resetMsg" class="auth-msg"></p>
+          </form>
+        </div>
+
         <!--Signed in-->
         <div id="accountBox" class="settings-card" hidden>
           <h2 class="section-title">Your account</h2>

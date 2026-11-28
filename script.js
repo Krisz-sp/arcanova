@@ -1441,6 +1441,9 @@ document
 //Accounts (Supabase)
 const SUPABASE_URL = "https://pthxuclrhmaczugzoydy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_J6ADGUc8CTFpWHRWuAI6sw_Sdx9rchX";
+
+//Must be read before Supabase processes and clears URL
+let recovering = location.hash.includes("type=recovery");
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let authMode = "login"; //"login | "signup | "forgot"
@@ -1634,8 +1637,10 @@ async function loadAccountProfile(user) {
 function renderAuthState(user) {
   currentUser = user;
   authKnown = true;
+  const showReset = recovering && !!user;
+  $("resetBox").hidden = !showReset;
   $("authBox").hidden = !!user;
-  $("accountBox").hidden = !user;
+  $("accountBox").hidden = !user || showReset;
   $("privSignin").hidden = !!user;
   $("privLogout").hidden = !user;
   $("privacyStatus").textContent = user
@@ -1649,11 +1654,17 @@ function renderAuthState(user) {
 }
 
 sb.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") recovering = true;
   renderAuthState(session ? session.user : null);
-  if (event === "SIGNED_IN" && location.hash === "#account") {
+
+  if (recovering) {
+    location.hash = "#account";
+  } else if (event === "SIGNED_IN" && location.hash === "#account") {
     location.hash = "#roll";
   }
+
   if (event === "SIGNED_OUT") {
+    recovering = false;
     profile = { ...DEFAULT_PROFILE };
     saveProfileData();
     localStorage.removeItem(WRITER_KEY);
@@ -1666,6 +1677,36 @@ sb.auth
   .getSession()
   .then(({ data }) => renderAuthState(data.session ? data.session.user : null));
 setAuthMode("login");
+
+$("resetForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("resetMsg");
+  const p1 = $("newPass").value;
+  if (p1 !== $("newPass2").value) {
+    msg.textContent = "Passwords do not match.";
+    return;
+  }
+  msg.textContent = "Saving...";
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  if (error) {
+    msg.textContent = friendlyAuthError(error);
+    return;
+  }
+  recovering = false;
+  $("resetForm").reset();
+  msg.textContent = "";
+  renderAuthState(currentUser);
+  location.hash = "#roll";
+  alert("Password updated. You're signed in.");
+});
+
+//Friendly message for expired or already used email links
+if (location.hash.includes("otp_expired")) {
+  location.hash = "#account";
+  setAuthMode("login");
+  authMsg.textContent =
+    "That link expired or was already used. Try logging in, or request a new link.";
+}
 
 //Navigation
 const TABS = [
