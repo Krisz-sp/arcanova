@@ -67,6 +67,7 @@ async function loadData() {
   renderFavorites();
   writerInput.value = getWriter();
   populateProfileSettings();
+  loadCommunity();
 }
 
 function addOption(select, value, label) {
@@ -209,9 +210,11 @@ function powerCardHTML(power, level, charName = nameInput.value) {
          </details>`
       : "";
 
-  const badge = power.custom
-    ? `<span class="badge">Custom · by ${esc(power.author || "Anonymous")}</span>`
-    : "";
+  const badge = power.community
+    ? `<span class="badge">Community · by @${esc(power.author)}</span>`
+    : power.custom
+      ? `<span class="badge">Custom · by ${esc(power.author || "Anonymous")}</span>`
+      : "";
 
   return `
     <h2>${esc(power.name)} ${badge}</h2>
@@ -237,6 +240,7 @@ function render() {
         <button data-action="lock" data-index="${i}">${slot.locked ? "🔒 Locked" : "🔓 Lock"}</button>
         <button data-action="fav" data-index="${i}">${isFavorite(slot.power.id) ? "★ Saved" : "☆ Save"}</button>
         <button data-action="copy" data-index="${i}">Copy</button>
+                ${slot.power.community ? `<button data-action="report" data-index="${i}">⚑ Report</button>` : ""}
       </div>
       ${powerCardHTML(slot.power, level)}
     </div>
@@ -400,6 +404,8 @@ results.addEventListener("click", (e) => {
     renderFavorites();
   } else if (btn.dataset.action === "copy") {
     copyPowers([slot.power], btn);
+  } else if (btn.dataset.action === "report") {
+    openReport(slot.power);
   }
 });
 
@@ -790,7 +796,12 @@ function getWriter() {
 
 //Starter powers + writer-made powers (in one list)
 function rebuildPowers() {
-  powers = [...starterPowers, ...creations];
+  const mine = new Set(creations.map((c) => c.sharedId).filter(Boolean));
+  powers = [
+    ...starterPowers,
+    ...creations,
+    ...communityPowers.filter((c) => !mine.has(c.sharedId)),
+  ];
 }
 
 //Refuse malformed powers
@@ -901,7 +912,7 @@ function readSkills() {
     .sort((a, b) => a.unlockLevel - b.unlockLevel);
 }
 
-creationForm.addEventListener("submit", (e) => {
+creationForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const old = creations.find((c) => c.id === editingId);
 
@@ -911,6 +922,7 @@ creationForm.addEventListener("submit", (e) => {
     author: old ? old.author : getWriter() || "Anonymous",
     visibility: cVisibility.value,
     createdAt: old ? old.createdAt : new Date().toISOString(),
+    sharedId: old ? old.sharedId : undefined,
     name: cName.value.trim(),
     genre: cGenre.value,
     subcategory: cSub.value,
@@ -956,6 +968,10 @@ creationForm.addEventListener("submit", (e) => {
   saveCreations();
   refreshPowerLists();
   resetCreatorForm();
+
+  shareMsg.textContent = await syncShare(power);
+  saveCreations();
+  await loadMyShare();
 });
 
 function fillCreatorForm(c) {
@@ -1001,14 +1017,14 @@ function renderCreations() {
         <button data-action="edit" data-id="${esc(c.id)}">Edit</button>
         <button data-action="delete" data-id="${esc(c.id)}">Delete</button>
       </div>
-      <p class="tags">${c.visibility === "share" ? "Marked to share globally" : "Private"}</p>
+            <p class="tags">${esc(shareStatusText(c))}</p>
       ${powerCardHTML(c, 10)}
     </div>`,
     )
     .join("");
 }
 
-creationList.addEventListener("click", (e) => {
+creationList.addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-action]");
   if (!btn) return;
   const c = creations.find((x) => x.id === btn.dataset.id);
@@ -1021,6 +1037,9 @@ creationList.addEventListener("click", (e) => {
   } else if (btn.dataset.action === "delete") {
     if (!confirm(`Delete "${c.name}"? This can't be undone.`)) return;
     creations = creations.filter((x) => x !== c);
+    if (c.sharedId && currentUser) {
+      await sb.from("shared_powers").delete().eq("id", c.sharedId);
+    }
     saveCreations();
     refreshPowerLists();
   }
@@ -1650,6 +1669,7 @@ function renderAuthState(user) {
     $("accEmail").textContent = user.email;
     loadAccountProfile(user);
   }
+  onUserChange(user);
   updateSigninPrompt();
 }
 
@@ -1708,6 +1728,389 @@ if (location.hash.includes("otp_expired")) {
     "That link expired or was already used. Try logging in, or request a new link.";
 }
 
+//Community
+let communityPowers = [];
+let mySharedStatus = {};
+let isAdmin = false;
+let lastShareUser = null;
+let reportTarget = null;
+
+const comGenre = $("comGenre");
+const comSearch = $("comSearch");
+const communityList = $("communityList");
+const shareMsg = $("shareMsg");
+
+//Never trust data from database
+function cleanShared(row) {
+  const d = row.data && typeof row.data === "object" ? row.data : {};
+  const power = {
+    id: "community-" + row.id,
+    sharedId: row.id,
+    custom: true,
+    community: true,
+    author: row.author_username || "unknown",
+    name: String(row.name || "").slice(0, 60),
+    genre: String(row.genre || ""),
+    subcategory: String(row.subcategory || ""),
+    rarity: RARITIES.includes(d.rarity) ? d.rarity : "common",
+    tier: Math.min(5, Math.max(1, Number(d.tier) || 1)),
+    alignment: ALIGNMENTS.includes(d.alignment) ? d.alignment : "neutral",
+    contentRating: RATINGS.includes(d.contentRating)
+      ? d.contentRating
+      : "mature",
+    skills: Array.isArray(d.skills) ? d.skills.slice(0, 12) : [],
+    extras: d.extras,
+  };
+  const s = d.exampleScene;
+  if (s && Array.isArray(s.text)) {
+    power.exampleScene = {
+      title: String(s.title || "Scene"),
+      characterName: String(s.characterName || ""),
+      unlockLevel: Math.min(10, Math.max(1, Number(s.unlockLevel) || 10)),
+      text: s.text.slice(0, 80).map(String),
+    };
+  }
+  return isValidCreation(power) && power.skills.length > 0 ? power : null;
+}
+
+async function loadCommunity() {
+  const { data, error } = await sb
+    .from("shared_powers")
+    .select("*")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) {
+    console.error(error);
+    return;
+  }
+  communityPowers = (data || []).map(cleanShared).filter(Boolean);
+  refreshPowerLists();
+  renderCommunity();
+}
+
+function renderCommunity() {
+  if (comGenre.options.length === 0) addOption(comGenre, "any", "Any genre");
+  if (comGenre.options.length === 1 && genres.length) {
+    genres.forEach((g) => addOption(comGenre, g.id, g.label));
+  }
+  const q = comSearch.value.trim().toLowerCase();
+  const list = communityPowers.filter(
+    (p) =>
+      (comGenre.value === "any" || p.genre === comGenre.value) &&
+      (!q ||
+        p.name.toLowerCase().includes(q) ||
+        p.author.toLowerCase().includes(q)),
+  );
+  if (list.length === 0) {
+    communityList.innerHTML = `<p class="empty">${
+      communityPowers.length
+        ? "No matches."
+        : "No community powers yet. Be the first to share one!"
+    }</p>`;
+    return;
+  }
+  communityList.innerHTML = list
+    .map(
+      (p) => `
+    <div class="card">
+      <div class="card-actions">
+        <button data-action="fav" data-id="${esc(p.id)}">${isFavorite(p.id) ? "★ Saved" : "☆ Save"}</button>
+        <button data-action="copy" data-id="${esc(p.id)}">Copy</button>
+        <button data-action="report" data-id="${esc(p.id)}">⚑ Report</button>
+      </div>
+      ${powerCardHTML(p, 10)}
+    </div>`,
+    )
+    .join("");
+}
+
+comGenre.addEventListener("change", renderCommunity);
+comSearch.addEventListener("input", renderCommunity);
+$("comRefresh").addEventListener("click", loadCommunity);
+
+communityList.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const p = communityPowers.find((x) => x.id === btn.dataset.id);
+  if (!p) return;
+  if (btn.dataset.action === "fav") {
+    toggleFavorites(p.id);
+    renderCommunity();
+    renderFavorites();
+    renderProfileHeader();
+  } else if (btn.dataset.action === "copy") {
+    copyPowers([p], btn);
+  } else if (btn.dataset.action === "report") {
+    openReport(p);
+  }
+});
+
+//Reporting
+function openReport(power) {
+  if (!currentUser) {
+    alert("Please sign in to report content.");
+    location.hash = "#account";
+    return;
+  }
+  reportTarget = power.sharedId;
+  $("reportMsg").textContent = "";
+  $("reportDetails").value = "";
+  $("reportDialog").showModal();
+}
+
+$("reportCancel").addEventListener("click", () => $("reportDialog").close());
+
+$("reportForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("reportMsg");
+  msg.textContent = "Sending...";
+  const { error } = await sb.from("reports").insert({
+    power_id: reportTarget,
+    reporter_id: currentUser.id,
+    reason: $("reportReason").value,
+    details: $("reportDetails").value.trim(),
+  });
+  if (error) {
+    msg.textContent =
+      error.code === "23505"
+        ? "You already reported this power."
+        : "Couldn't send: " + error.message;
+    return;
+  }
+  msg.textContent = "Thanks, we'll review it.";
+  setTimeout(() => $("reportDialog").close(), 1200);
+});
+
+//Sharing my own powers
+function shareData(p) {
+  const data = {
+    rarity: p.rarity,
+    tier: p.tier,
+    alignment: p.alignment,
+    contentRating: p.contentRating,
+    skills: p.skills,
+    extras: p.extras,
+  };
+  if (p.exampleScene) data.exampleScene = p.exampleScene;
+  return data;
+}
+
+async function syncShare(power) {
+  try {
+    if (power.visibility !== "share") {
+      if (power.sharedId && currentUser) {
+        await sb.from("shared_powers").delete().eq("id", power.sharedId);
+        delete power.sharedId;
+      }
+      return "";
+    }
+    if (!currentUser) return "Saved on this device. Sign in to share globally.";
+
+    const row = {
+      name: power.name,
+      genre: power.genre,
+      subcategory: power.subcategory,
+      data: shareData(power),
+    };
+    if (power.sharedId) {
+      const { error } = await sb
+        .from("shared_powers")
+        .update(row)
+        .eq("id", power.sharedId);
+      if (error) throw error;
+    } else {
+      const { data, error } = await sb
+        .from("shared_powers")
+        .insert({ ...row, author_id: currentUser.id })
+        .select("id")
+        .single();
+      if (error) throw error;
+      power.sharedId = data.id;
+    }
+    return "Sent for review. It goes live in Community once approved.";
+  } catch (err) {
+    console.error(err);
+    return (
+      "Saved on this device, but sharing failed: " +
+      (err.message || "unknown error")
+    );
+  }
+}
+
+function shareStatusText(c) {
+  if (c.visibility !== "share") return "Private";
+  if (!c.sharedId)
+    return currentUser
+      ? "Waiting to upload"
+      : "Marked to share (sign in to upload)";
+  const s = mySharedStatus[c.sharedId];
+  if (!s) return "Shared (checking status...)";
+  if (s.status === "approved") return "Live in Community";
+  if (s.status === "rejected")
+    return "Not approved" + (s.review_note ? ": " + s.review_note : "");
+  return "Pending review";
+}
+
+async function loadMyShare() {
+  mySharedStatus = {};
+  if (currentUser) {
+    const { data } = await sb
+      .from("shared_powers")
+      .select("id,status,review_note")
+      .eq("author_id", currentUser.id);
+    (data || []).forEach((r) => (mySharedStatus[r.id] = r));
+  }
+  renderCreations();
+}
+
+function onUserChange(user) {
+  const id = user ? user.id : null;
+  if (id === lastShareUser) return;
+  lastShareUser = id;
+  mySharedStatus = {};
+  isAdmin = false;
+  $("adminRow").hidden = true;
+  if (user) {
+    loadMyShare();
+    checkAdmin();
+  } else {
+    renderCreations();
+  }
+}
+
+//Admin review
+async function checkAdmin() {
+  const { data } = await sb.rpc("is_admin");
+  isAdmin = data === true;
+  $("adminRow").hidden = !isAdmin;
+  if (isAdmin && location.hash === "#review") loadReview();
+}
+
+$("adminRow").addEventListener("click", () => {
+  location.hash = "#review";
+});
+$("reviewRefresh").addEventListener("click", loadReview);
+
+async function loadReview() {
+  const pend = $("pendingList");
+  const reps = $("reportList");
+  if (!isAdmin) {
+    pend.innerHTML = `<p class="empty">Admins only.</p>`;
+    reps.innerHTML = "";
+    return;
+  }
+  const [p, r] = await Promise.all([
+    sb
+      .from("shared_powers")
+      .select("*")
+      .eq("status", "pending")
+      .order("created_at"),
+    sb
+      .from("reports")
+      .select(
+        "id,power_id,reason,details,created_at,shared_powers(id,name,author_username,status,genre,subcategory,data)",
+      )
+      .eq("status", "open")
+      .order("created_at"),
+  ]);
+
+  const pending = p.data || [];
+  pend.innerHTML = pending.length
+    ? pending
+        .map((row) => {
+          const power = cleanShared(row);
+          return `
+        <div class="card">
+          <div class="card-actions">
+            <button data-action="approve" data-id="${esc(row.id)}">Approve</button>
+            <button data-action="reject" data-id="${esc(row.id)}">Reject</button>
+          </div>
+          ${power ? powerCardHTML(power, 10) : `<p class="empty">Malformed data: ${esc(row.name)}</p>`}
+        </div>`;
+        })
+        .join("")
+    : `<p class="empty">Nothing waiting for review.</p>`;
+
+  const reports = r.data || [];
+  reps.innerHTML = reports.length
+    ? reports
+        .map((rep) => {
+          const sp = rep.shared_powers;
+          const power = sp ? cleanShared(sp) : null;
+          return `
+        <div class="card">
+          <p><strong>${esc(rep.reason)}</strong> · ${esc(new Date(rep.created_at).toLocaleDateString())}</p>
+          ${rep.details ? `<p>${esc(rep.details)}</p>` : ""}
+          <div class="card-actions">
+            <button data-action="remove" data-id="${esc(rep.power_id)}">Remove power</button>
+            <button data-action="dismiss" data-report="${esc(rep.id)}">Dismiss</button>
+          </div>
+          <details class="scene">
+            <summary>${esc(sp ? sp.name : "(deleted)")} by @${esc(sp ? sp.author_username : "?")} (${esc(sp ? sp.status : "")})</summary>
+            ${power ? powerCardHTML(power, 10) : ""}
+          </details>
+        </div>`;
+        })
+        .join("")
+    : `<p class="empty">No open reports.</p>`;
+}
+
+async function reviewDone(error) {
+  if (error) {
+    alert("Couldn't do that: " + error.message);
+    return;
+  }
+  await loadReview();
+  await loadCommunity();
+}
+
+$("pendingList").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (btn.dataset.action === "approve") {
+    const { error } = await sb
+      .from("shared_powers")
+      .update({ status: "approved", review_note: "" })
+      .eq("id", id);
+    reviewDone(error);
+  } else if (btn.dataset.action === "reject") {
+    const note = prompt("Reason (the author will see this):", "");
+    if (note === null) return;
+    const { error } = await sb
+      .from("shared_powers")
+      .update({ status: "rejected", review_note: note.trim().slice(0, 200) })
+      .eq("id", id);
+    reviewDone(error);
+  }
+});
+
+$("reportList").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  if (btn.dataset.action === "dismiss") {
+    const { error } = await sb
+      .from("reports")
+      .update({ status: "resolved" })
+      .eq("id", btn.dataset.report);
+    reviewDone(error);
+  } else if (btn.dataset.action === "remove") {
+    if (!confirm("Remove this power from Community?")) return;
+    const id = btn.dataset.id;
+    const first = await sb
+      .from("shared_powers")
+      .update({ status: "rejected", review_note: "Removed after a report." })
+      .eq("id", id);
+    if (first.error) return reviewDone(first.error);
+    const { error } = await sb
+      .from("reports")
+      .update({ status: "resolved" })
+      .eq("power_id", id);
+    reviewDone(error);
+  }
+});
+
 //Navigation
 const TABS = [
   "roll",
@@ -1715,8 +2118,10 @@ const TABS = [
   "profiles",
   "creations",
   "library",
+  "community",
   "settings",
   "account",
+  "review",
 ];
 
 function showTab() {
@@ -1731,6 +2136,8 @@ function showTab() {
   document.querySelectorAll("#tabs a").forEach((a) => {
     a.classList.toggle("active", a.dataset.tab === active);
   });
+  if (active === "community") renderCommunity();
+  if (active === "review") loadReview();
   updateSigninPrompt();
 
   window.scrollTo(0, 0);

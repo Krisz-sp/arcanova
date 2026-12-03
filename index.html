@@ -18,6 +18,7 @@
         <a href="#profiles" data-tab="profiles">👤 <span>Profiles</span></a>
         <a href="#creations" data-tab="creations">✨ <span>Create</span></a>
         <a href="#library" data-tab="library">★ <span>Library</span></a>
+        <a href="#community" data-tab="community">🌍 <span>Community</span></a>
         <a href="#settings" data-tab="settings">⚙️ <span>Settings</span></a>
       </nav>
     </header>
@@ -237,7 +238,7 @@
             <select id="cVisibility">
               <option value="private">Private (only me)</option>
               <option value="share">
-                Share globally (goes live when sharing opens)
+                Share globally (goes live after review)
               </option>
             </select></label
           >
@@ -247,12 +248,41 @@
             Cancel editing
           </button>
         </form>
+        <p id="shareMsg" class="empty"></p>
         <div id="creationList"></div>
       </section>
 
       <section id="tab-library" class="tab-page" hidden>
         <h2 class="section-title">Favorites</h2>
         <div id="favorites"></div>
+      </section>
+
+      <section id="tab-community" class="tab-page" hidden>
+        <h2 class="section-title">Community powers</h2>
+        <p class="empty">Powers shared by other writers, approved by review.</p>
+        <div class="controls">
+          <label
+            >Genre
+            <select id="comGenre"></select>
+          </label>
+          <label
+            >Search
+            <input type="text" id="comSearch" placeholder="Name or author" />
+          </label>
+          <button type="button" id="comRefresh">Refresh</button>
+        </div>
+        <div id="communityList"></div>
+      </section>
+
+      <section id="tab-review" class="tab-page" hidden>
+        <h2 class="section-title">Admin review</h2>
+        <div class="actions">
+          <button type="button" id="reviewRefresh">Refresh</button>
+        </div>
+        <h3 class="section">Pending powers</h3>
+        <div id="pendingList"></div>
+        <h3 class="section">Open reports</h3>
+        <div id="reportList"></div>
       </section>
 
       <section id="tab-settings" class="tab-page" hidden>
@@ -322,6 +352,15 @@
             <span class="menu-text">
               <strong>About ARCANOVA</strong>
               <small>App information, version, and credits</small>
+            </span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="menu-row" id="adminRow" hidden>
+            <span class="icon">🛡️</span>
+            <span class="menu-text">
+              <strong>Admin review</strong>
+              <small>Approve shared powers and handle reports</small>
             </span>
             <span class="chev">›</span>
           </button>
@@ -737,6 +776,31 @@
         <button type="button" id="promptLater">Later</button>
       </div>
     </div>
+
+    <dialog id="reportDialog">
+      <form id="reportForm">
+        <h3>Report this power</h3>
+        <label
+          >Reason
+          <select id="reportReason">
+            <option value="copyright">Copies someone else's work</option>
+            <option value="inappropriate">Inappropriate content</option>
+            <option value="wrong_rating">Wrong content rating</option>
+            <option value="spam">Spam</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label
+          >Details (optional)
+          <textarea id="reportDetails" rows="3" maxlength="300"></textarea>
+        </label>
+        <div class="setting-row">
+          <button type="submit">Send report</button>
+          <button type="button" id="reportCancel">Cancel</button>
+        </div>
+        <p id="reportMsg" class="empty"></p>
+      </form>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
