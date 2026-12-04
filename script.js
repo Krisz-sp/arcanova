@@ -1669,6 +1669,7 @@ function renderAuthState(user) {
     $("accEmail").textContent = user.email;
     loadAccountProfile(user);
   }
+  $("securityBox").hidden = !user;
   onUserChange(user);
   updateSigninPrompt();
 }
@@ -1727,6 +1728,54 @@ if (location.hash.includes("otp_expired")) {
   authMsg.textContent =
     "That link expired or was already used. Try logging in, or request a new link.";
 }
+
+//Security settings
+const secMsg = $("secMsg");
+
+$("secPassBtn").addEventListener("click", async () => {
+  const pw = $("secPass").value;
+  if (pw.length < 8) {
+    secMsg.textContent = "Password must be at least 8 characters.";
+    return;
+  }
+  const { error } = await sb.auth.updateUser({ password: pw });
+  secMsg.textContent = error ? friendlyAuthError(error) : "Password updated";
+  if (!error) $("secPass").value = "";
+});
+
+$("secEmailBtn").addEventListener("click", async () => {
+  const email = $("secEmail").value.trim();
+  if (!email.includes("@")) {
+    secMsg.textContent = "Enter a valid email.";
+    return;
+  }
+  const { error } = await sb.auth.updateUser({ email });
+  secMsg.textContent = error
+    ? friendlyAuthError(error)
+    : "Check both your old and new inbox to confirm the change.";
+});
+
+$("secOthersBtn").addEventListener("click", async () => {
+  if ($("secDelete").value.trim() !== "DELETE") {
+    secMsg.textContent = "Type  DELETE (in capitals) to confirm.";
+    return;
+  }
+  if (!confirm("Delete your account for good? This can't be undone.")) return;
+
+  const { error } = await sb.rpc("delete_my_account");
+  if (error) {
+    secMsg.textContent = "Couldn't delete: " + error.message;
+    return;
+  }
+  try {
+    await sb.auth.signOut();
+  } catch {}
+  creations.forEach((c) => delete c.sharedId); //Uploads are gone
+  saveCreations();
+  $("secDelete").value = "";
+  location.hash = "#roll";
+  alert("Your account was deleted.");
+});
 
 //Community
 let communityPowers = [];

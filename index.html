@@ -550,10 +550,44 @@
                 <option value="private">Private</option>
               </select>
             </label>
-            <p class="empty" style="text-align: left">
-              Change password, change email, active sessions and account
-              deletion unlock when you sign in (next update).
-            </p>
+            <div id="securityBox" hidden>
+              <h3 class="section">Change password</h3>
+              <label
+                >New password
+                <input
+                  type="password"
+                  id="secPass"
+                  minlength="8"
+                  autocomplete="new-password"
+                />
+              </label>
+              <button type="button" id="secPassBtn">Update password</button>
+              <h3 class="section">Change email</h3>
+              <label
+                >New email
+                <input type="text" id="secEmail" autocomplete="email" />
+              </label>
+              <button type="button" id="secEmailBtn">Change email</button>
+              <p class="empty" style="text-align: left">
+                We'll send confirmation links, and the change finishes once you
+                confirm.
+              </p>
+              <h3 class="section">Sessions</h3>
+              <button type="button" id="secOthersBtn">
+                Sign out of other devices
+              </button>
+              <h3 class="section">Delete account</h3>
+              <p class="empty" style="text-align: left">
+                This permanently deletes your account, profile and anything you
+                shared globally. Data saved only on this device is kept.
+              </p>
+              <label
+                >Type DELETE to confirm
+                <input type="text" id="secDelete" />
+              </label>
+              <button type="button" id="secDeleteBtn">Delete my account</button>
+              <p id="secMsg" class="empty" style="text-align: left"></p>
+            </div>
             <p>
               <a href="privacy.html" class="link" target="_blank" rel="noopener"
                 >Privacy Policy</a
